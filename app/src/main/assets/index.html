@@ -6,24 +6,48 @@
 <meta name="theme-color" content="#123b52">
 <title>مناوبة أعوان الوقاية</title>
 <style>
-:root{--navy:#123b52;--blue:#176b87;--light:#eef4f7;--line:#d7e1e7;--ink:#18313e;--muted:#657984;--white:#fff;--red:#a83232}
-*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
-header{background:var(--navy);color:white;padding:18px 15px;text-align:center}header h1{font-size:20px;margin:0 0 6px}header p{margin:0;font-size:13px;opacity:.85}
-nav{display:flex;overflow:auto;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-nav button{border:0;background:white;padding:13px 14px;white-space:nowrap;color:var(--navy);font-weight:bold}
-nav button.active{background:var(--blue);color:white}
-main{padding:13px;max-width:1000px;margin:auto}.panel{display:none}.panel.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 7px #123b520c}
-h2{font-size:18px;color:var(--navy);margin:0 0 12px}h3{font-size:15px;margin:10px 0;color:var(--blue)}
-label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #bdcbd3;border-radius:8px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:70px}button.action{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;margin:5px 3px 3px 0}
-button.secondary{background:#e8f0f4;color:var(--navy)}button.danger{background:var(--red);color:white}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
-table{width:100%;border-collapse:collapse;font-size:13px;background:white}th,td{border:1px solid var(--line);padding:7px;text-align:center;vertical-align:middle}th{background:#e8f0f4;color:var(--navy)}
-.tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.pill{display:inline-block;background:#e7f1f5;color:var(--navy);border-radius:20px;padding:4px 8px;font-size:12px}
-.notice{background:#fff7df;border:1px solid #ecd99d;border-radius:9px;padding:10px;font-size:13px;margin-bottom:10px}
+:root{--navy:#102f46;--blue:#176b87;--cyan:#20a6a6;--gold:#e6b85c;--bg:#edf3f7;--ink:#173447;--muted:#718493;--line:#dce6ec;--white:#fff;--red:#b74444;--shadow:0 10px 28px rgba(16,47,70,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e8f1f6 0,#f4f7fa 280px);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#102f46,#176b87 68%,#20a6a6);color:#fff;padding:24px 17px 27px;text-align:right}
+header:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff25;border-radius:50%;left:-55px;top:-105px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 52px #ffffff08}
+.header-inner{position:relative;z-index:1;max-width:1050px;margin:auto}
+.brand-line{display:flex;align-items:center;gap:12px}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:#ffffff20;border:1px solid #ffffff45;display:grid;place-items:center;font-size:25px}
+header h1{font-size:21px;margin:0 0 5px;font-weight:800}
+header p{margin:0;font-size:13px;color:#e1f1f5}
+.header-tag{display:inline-block;margin-top:17px;padding:7px 12px;border-radius:30px;background:#ffffff18;border:1px solid #ffffff35;font-size:12px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(12px,calc((100% - 1050px)/2));background:#ffffffed;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);box-shadow:0 4px 14px #102f4609;scrollbar-width:thin}
+nav button{border:1px solid transparent;background:transparent;padding:10px 13px;white-space:nowrap;color:#536d7d;font-weight:700;border-radius:10px;font-size:13px;transition:.15s}
+nav button.active{background:var(--navy);color:white;box-shadow:0 5px 12px #102f4630}
+nav button:active{transform:scale(.97)}
+main{padding:17px 13px 35px;max-width:1050px;margin:auto}
+.panel{display:none}.panel.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--white);border:1px solid #e0e9ee;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}
+h2{font-size:18px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:20px;border-radius:4px;background:var(--cyan);display:inline-block}
+h3{font-size:15px;margin:13px 0;color:var(--blue)}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px;color:#39586a}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d3e0e7;border-radius:10px;font:inherit;background:#fbfdfe;color:var(--ink);outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #20a6a619;background:#fff}
+textarea{min-height:75px}
+button.action{background:linear-gradient(135deg,var(--blue),#208c9a);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;margin:8px 4px 2px 0;box-shadow:0 5px 12px #176b8720}
+button.secondary{background:#eaf2f6;color:var(--navy);box-shadow:none}
+button.danger{background:#b74444;color:white;box-shadow:none}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px}
+.tablewrap{overflow:auto;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:white}th,td{border:1px solid var(--line);padding:9px;text-align:center;vertical-align:middle}th{background:#eaf3f7;color:var(--navy);font-weight:800}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #edf1f4}.item:last-child{border:0}
+.pill{display:inline-block;background:#e5f4f4;color:#147a80;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.notice{background:#fff8e8;border:1px solid #f0dfb5;border-radius:12px;padding:12px;font-size:13px;margin-bottom:12px;line-height:1.7}
+#home .card:first-child{background:linear-gradient(135deg,#fff,#f5fbfc)}
+#home .row>div{background:#f2f7fa;border-radius:13px;padding:12px;border:1px solid #e6eef2}
+#home .row h2{font-size:27px;margin:5px 0 0}
+#home .row h2:before{display:none}
+#todaySchedule{line-height:2}
+@media(max-width:520px){header{padding:20px 14px 23px}header h1{font-size:18px}main{padding:12px 10px 28px}.card{padding:14px;border-radius:14px}nav{gap:4px}nav button{padding:9px 11px}}
 @media print{
  @page{size:A4 landscape;margin:7mm}
  body{background:white;font-size:8px}header,nav,.noprint,.no-print{display:none!important}
@@ -35,18 +59,21 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:white}th,td{
 </style>
 </head>
 <body>
-<header><h1>مناوبة أعوان الوقاية</h1><p>معهد التكوين شبه طبي ميلة</p></header>
+<header><div class="header-inner">
+<div class="brand-line"><div class="brand-mark">🛡️</div><div><h1>مناوبة أعوان الوقاية</h1><p>معهد التكوين شبه طبي ميلة</p></div></div>
+<div class="header-tag">نظام تنظيم المناوبات وتوزيع الأعوان</div>
+</div></header>
 <nav class="noprint">
-<button class="active" onclick="show('home',this)">الرئيسية</button>
-<button onclick="show('teams',this)">الأفواج</button>
-<button onclick="show('guards',this)">الأعوان</button>
-<button onclick="show('posts',this)">المناصب</button>
-<button onclick="show('schedule',this)">المناوبات</button>
-<button onclick="show('assign',this)">التوزيع</button>
-<button onclick="show('absence',this)">الغيابات</button>
-<button onclick="show('leaders',this)">المسؤولون</button>
-<button onclick="show('backup',this)">النسخ الاحتياطي</button>
-<button onclick="show('printing',this)">الطباعة</button>
+<button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
+<button onclick="show('teams',this)">👥 الأفواج</button>
+<button onclick="show('guards',this)">🧑‍✈️ الأعوان</button>
+<button onclick="show('posts',this)">📍 المناصب</button>
+<button onclick="show('schedule',this)">🗓️ المناوبات</button>
+<button onclick="show('assign',this)">🔄 التوزيع</button>
+<button onclick="show('absence',this)">📋 الغيابات</button>
+<button onclick="show('leaders',this)">⭐ المسؤولون</button>
+<button onclick="show('backup',this)">💾 النسخ الاحتياطي</button>
+<button onclick="show('printing',this)">🖨️ الطباعة</button>
 </nav>
 <main>
 <section id="home" class="panel active">
