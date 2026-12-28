@@ -21,18 +21,19 @@ header p{margin:0;font-size:13px;color:#d6e8f0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .menu-button{border:0;background:white;border-radius:13px;padding:18px 7px;min-height:105px;color:#17364b;font-size:15px;font-weight:bold;box-shadow:0 3px 10px #00000010;cursor:pointer}
 .menu-button span{display:block;font-size:26px;margin-bottom:10px}
-.menu-button:active{background:#dcecf3}
 .back,.add,.edit,.delete{border:0;border-radius:8px;padding:11px 14px;font-size:14px;cursor:pointer}
 .back{background:#176b87;color:white}
 .add{background:#176b87;color:white;width:100%;margin:8px 0 15px}
 .edit{background:#e6f0f5;color:#123b52}
 .delete{background:#fde8e8;color:#a32222}
-input{width:100%;padding:13px;border:1px solid #cbd8df;border-radius:9px;font-size:16px;margin:8px 0 12px}
-.team{background:#f5f8fa;border:1px solid #dce6eb;border-radius:11px;padding:14px;margin:10px 0}
-.team-name{font-weight:bold;font-size:18px;margin-bottom:12px}
+input,select{width:100%;padding:13px;border:1px solid #cbd8df;border-radius:9px;font-size:16px;margin:7px 0 13px;background:white}
+label{font-weight:bold;font-size:14px}
+.team,.guard{background:#f5f8fa;border:1px solid #dce6eb;border-radius:11px;padding:14px;margin:10px 0}
+.team-name,.guard-name{font-weight:bold;font-size:17px;margin-bottom:10px}
 .team-actions{display:flex;gap:8px}
 .team-actions button{flex:1}
 .info{background:#e8f3f8;padding:12px;border-radius:9px;margin:12px 0;color:#24536b}
+.small{font-size:13px;color:#657b89;line-height:1.8}
 footer{text-align:center;color:#718492;font-size:12px;padding:20px}
 </style>
 </head>
@@ -83,12 +84,12 @@ footer{text-align:center;color:#718492;font-size:12px;padding:20px}
 
 <script>
 
-// قراءة البيانات المحفوظة أو إنشاء الأفواج الأولى
+// بيانات الأفواج
 
 function loadTeams(){
 try{
 let data=JSON.parse(localStorage.getItem("mila_teams"));
-if(Array.isArray(data)) return data;
+if(Array.isArray(data))return data;
 }catch(e){}
 return [
 {id:1,name:"الفوج A"},
@@ -99,10 +100,33 @@ return [
 }
 
 let teams=loadTeams();
-let nextId=Math.max(0,...teams.map(t=>Number(t.id)||0))+1;
+let nextTeamId=Math.max(0,...teams.map(t=>Number(t.id)||0))+1;
+
+// بيانات الأعوان
+
+function loadGuards(){
+try{
+let data=JSON.parse(localStorage.getItem("mila_guards"));
+if(Array.isArray(data))return data;
+}catch(e){}
+return [];
+}
+
+let guards=loadGuards();
+let nextGuardId=Math.max(0,...guards.map(g=>Number(g.id)||0))+1;
 
 function saveTeams(){
 localStorage.setItem("mila_teams",JSON.stringify(teams));
+}
+
+function saveGuards(){
+localStorage.setItem("mila_guards",JSON.stringify(guards));
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
 }
 
 function showPage(title,content){
@@ -125,100 +149,218 @@ showPage(name,"<p>سيتم تطوير هذا القسم في المراحل ال
 
 function showTeams(){
 let html=`
-<div class="info">عدد الأفواج الحالي: <strong>${teams.length}</strong></div>
+<div class="info">عدد الأفواج: <strong>${teams.length}</strong></div>
 <label>اسم الفوج الجديد</label>
 <input id="newTeam" placeholder="مثال: الفوج E">
-<button class="add" onclick="addTeam()">+ إضافة فوج جديد</button>
-<h3>قائمة الأفواج</h3>
-<div id="teamList">`;
+<button class="add" onclick="addTeam()">+ إضافة فوج</button>
+<h3>قائمة الأفواج</h3>`;
 
 teams.forEach(t=>{
 html+=`
 <div class="team">
 <div class="team-name">${escapeHTML(t.name)}</div>
+<p class="small">عدد الأعوان: ${guards.filter(g=>g.teamId===t.id).length}</p>
 <div class="team-actions">
-<button class="edit" onclick="renameTeam(${t.id})">تعديل الاسم</button>
+<button class="edit" onclick="renameTeam(${t.id})">تعديل</button>
 <button class="delete" onclick="deleteTeam(${t.id})">حذف</button>
 </div>
 </div>`;
 });
 
-html+=`</div>`;
 showPage("إدارة الأفواج",html);
 }
 
 function addTeam(){
-let input=document.getElementById("newTeam");
-let name=input.value.trim();
-
-if(!name){
-alert("اكتب اسم الفوج أولاً");
-return;
-}
-
+let name=document.getElementById("newTeam").value.trim();
+if(!name){alert("أدخل اسم الفوج");return}
 if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){
-alert("هذا الفوج موجود مسبقاً");
-return;
+alert("الفوج موجود مسبقاً");return;
 }
-
-teams.push({id:nextId++,name:name});
+teams.push({id:nextTeamId++,name:name});
 saveTeams();
 showTeams();
 }
 
 function renameTeam(id){
-let team=teams.find(t=>t.id===id);
-if(!team)return;
-
-let name=prompt("اكتب الاسم الجديد للفوج:",team.name);
+let t=teams.find(x=>x.id===id);
+if(!t)return;
+let name=prompt("الاسم الجديد للفوج:",t.name);
 if(name===null)return;
-
 name=name.trim();
-if(!name){
-alert("اسم الفوج لا يمكن أن يكون فارغاً");
-return;
+if(!name){alert("الاسم مطلوب");return}
+if(teams.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){
+alert("هذا الاسم موجود");return;
 }
-
-if(teams.some(t=>t.id!==id && t.name.toLowerCase()===name.toLowerCase())){
-alert("هذا الاسم مستخدم لفوج آخر");
-return;
-}
-
-team.name=name;
+t.name=name;
 saveTeams();
 showTeams();
 }
 
 function deleteTeam(id){
-let team=teams.find(t=>t.id===id);
-if(!team)return;
-
-if(!confirm("هل تريد حذف "+team.name+"؟"))return;
-
-teams=teams.filter(t=>t.id!==id);
+let t=teams.find(x=>x.id===id);
+if(!t)return;
+if(guards.some(g=>g.teamId===id)){
+alert("لا يمكن حذف فوج لديه أعوان. انقل أعوانه إلى فوج آخر أولاً.");
+return;
+}
+if(!confirm("هل تريد حذف "+t.name+"؟"))return;
+teams=teams.filter(x=>x.id!==id);
 saveTeams();
 showTeams();
 }
 
-// قسم الأعوان سيتم ربطه بالأفواج في المرحلة القادمة
+// إدارة الأعوان
 
 function showGuards(){
-showPage("إدارة الأعوان",
-`<div class="info">
-سنضيف هنا أسماء الأعوان ونربط كل عون بفوجه.
+let html=`
+<div class="info">
+إجمالي الأعوان المسجلين: <strong>${guards.length}</strong>
 </div>
-<p>عدد الأفواج المسجلة: ${teams.length}</p>
-<p>إدارة الأعوان قيد التطوير.</p>`);
+
+<button class="add" onclick="guardForm()">+ إضافة عون جديد</button>
+
+<h3>قائمة الأعوان</h3>
+
+<label>عرض أعوان فوج معين</label>
+<select id="filterTeam" onchange="filterGuards()">
+<option value="all">جميع الأفواج</option>
+${teams.map(t=>`<option value="${t.id}">${escapeHTML(t.name)}</option>`).join("")}
+</select>
+
+<div id="guardList"></div>
+`;
+
+showPage("إدارة الأعوان",html);
+filterGuards();
 }
 
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-});
+function guardForm(id){
+let g=id?guards.find(x=>x.id===id):null;
+
+let html=`
+<h3>${g?"تعديل بيانات العون":"إضافة عون جديد"}</h3>
+
+<label>الاسم</label>
+<input id="firstName" value="${g?escapeHTML(g.firstName):""}" placeholder="أدخل الاسم">
+
+<label>اللقب</label>
+<input id="lastName" value="${g?escapeHTML(g.lastName):""}" placeholder="أدخل اللقب">
+
+<label>رقم الموظف</label>
+<input id="employeeNumber" value="${g?escapeHTML(g.employeeNumber):""}" placeholder="رقم الموظف">
+
+<label>الصفة المهنية</label>
+<input id="professionalStatus" value="${g?escapeHTML(g.professionalStatus):""}" placeholder="مثال: عون وقاية مستوى 1">
+
+<label>الفوج</label>
+<select id="guardTeam">
+${teams.map(t=>`
+<option value="${t.id}" ${g&&g.teamId===t.id?"selected":""}>
+${escapeHTML(t.name)}
+</option>`).join("")}
+</select>
+
+<button class="add" onclick="saveGuard(${g?g.id:"null"})">
+${g?"حفظ التعديلات":"تسجيل العون"}
+</button>
+`;
+
+showPage(g?"تعديل بيانات العون":"إضافة عون",html);
 }
+
+function saveGuard(id){
+let firstName=document.getElementById("firstName").value.trim();
+let lastName=document.getElementById("lastName").value.trim();
+let employeeNumber=document.getElementById("employeeNumber").value.trim();
+let professionalStatus=document.getElementById("professionalStatus").value.trim();
+let teamId=Number(document.getElementById("guardTeam").value);
+
+if(!firstName||!lastName||!employeeNumber||!professionalStatus||!teamId){
+alert("يرجى ملء جميع المعلومات");
+return;
+}
+
+if(!teams.some(t=>t.id===teamId)){
+alert("الفوج المختار غير موجود");
+return;
+}
+
+if(guards.some(g=>g.id!==id&&g.employeeNumber.toLowerCase()===employeeNumber.toLowerCase())){
+alert("رقم الموظف مسجل مسبقاً");
+return;
+}
+
+let data={
+firstName,
+lastName,
+employeeNumber,
+professionalStatus,
+teamId
+};
+
+if(id===null){
+data.id=nextGuardId++;
+guards.push(data);
+}else{
+let index=guards.findIndex(g=>g.id===id);
+if(index<0)return;
+guards[index]={...guards[index],...data};
+}
+
+saveGuards();
+showGuards();
+}
+
+function filterGuards(){
+let select=document.getElementById("filterTeam");
+let list=document.getElementById("guardList");
+if(!select||!list)return;
+
+let value=select.value;
+let filtered=value==="all"?guards:guards.filter(g=>g.teamId===Number(value));
+
+if(filtered.length===0){
+list.innerHTML="<div class='info'>لا يوجد أعوان مسجلون في هذا الاختيار.</div>";
+return;
+}
+
+let html="";
+
+filtered.forEach(g=>{
+let team=teams.find(t=>t.id===g.teamId);
+html+=`
+<div class="guard">
+<div class="guard-name">${escapeHTML(g.firstName)} ${escapeHTML(g.lastName)}</div>
+<p class="small">
+رقم الموظف: ${escapeHTML(g.employeeNumber)}<br>
+الصفة المهنية: ${escapeHTML(g.professionalStatus)}<br>
+الفوج: ${team?escapeHTML(team.name):"غير محدد"}
+</p>
+<div class="team-actions">
+<button class="edit" onclick="guardForm(${g.id})">تعديل</button>
+<button class="delete" onclick="deleteGuard(${g.id})">حذف</button>
+</div>
+</div>`;
+});
+
+list.innerHTML=html;
+}
+
+function deleteGuard(id){
+let g=guards.find(x=>x.id===id);
+if(!g)return;
+if(!confirm("هل تريد حذف هذا العون؟"))return;
+guards=guards.filter(x=>x.id!==id);
+saveGuards();
+showGuards();
+}
+
+// حفظ البيانات الأولية
 
 saveTeams();
+saveGuards();
 
 </script>
+
 </body>
 </html>
