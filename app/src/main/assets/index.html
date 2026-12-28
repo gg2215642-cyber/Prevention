@@ -85,37 +85,29 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:white}th,td{
 <div class="card"><h2>مناوبة اليوم</h2><div id="todaySchedule">—</div></div>
 <div class="card"><h2>رئيس الأمن</h2><div id="securitySummary">غير محدد</div><p class="muted">رئيس الأمن مستقل عن الأفواج، دوامه من الأحد إلى الخميس 08:00–16:00، والجمعة والسبت راحة.</p></div>
 </section>
-
 <section id="teams" class="panel"><div class="card"><h2>إدارة الأفواج</h2>
 <div class="row"><div><label>اسم الفوج</label><input id="teamName" placeholder="مثال: الفوج A"></div><div><label>ترتيب الفوج في الدورة</label><input id="teamOrder" type="number" min="1" value="1"></div></div>
 <button class="action" onclick="addTeam()">إضافة الفوج</button><div id="teamList"></div>
 </div><div class="card"><h3>إعداد بداية الدورة</h3><label>تاريخ أول يوم في الدورة</label><input type="date" id="baseDate"><label>الفوج الذي يبدأ نهاراً</label><select id="firstTeam"></select><button class="action" onclick="saveCycle()">حفظ إعداد الدورة</button></div></section>
-
 <section id="guards" class="panel"><div class="card"><h2>إدارة الأعوان</h2>
 <div class="row"><div><label>الاسم واللقب</label><input id="guardName" placeholder="اسم العون"></div><div><label>رقم الموظف (اختياري)</label><input id="guardNumber"></div><div><label>الفوج</label><select id="guardTeam"></select></div></div>
 <button class="action" onclick="addGuard()">إضافة العون</button><div id="guardList"></div></div></section>
-
 <section id="posts" class="panel"><div class="card"><h2>إدارة المناصب</h2>
 <div class="row"><div><label>اسم المنصب</label><input id="postName" placeholder="البوابة الرئيسية"></div><div><label>عدد الأعوان المطلوب</label><input id="postCount" type="number" min="1" value="1"></div></div>
 <button class="action" onclick="addPost()">إضافة المنصب</button><div id="postList"></div></div></section>
-
 <section id="schedule" class="panel"><div class="card"><h2>جدول المناوبات</h2><label>التاريخ</label><input type="date" id="scheduleDate"><div id="scheduleResult"></div><button class="action" onclick="renderSchedule()">عرض المناوبة</button></div></section>
-
 <section id="assign" class="panel"><div class="card"><h2>التوزيع الآلي للأعوان</h2>
 <div class="row"><div><label>التاريخ</label><input type="date" id="assignDate"></div><div><label>الفترة</label><select id="assignShift"><option value="day">نهار</option><option value="night">ليل</option></select></div></div>
 <div id="assignInfo" class="muted"></div><button class="action" onclick="autoAssign()">إنشاء توزيع آلي</button><button class="action secondary" onclick="renderAssignments()">عرض التوزيع</button><div id="assignmentResult"></div></div>
 <div class="card"><h3>تعديل توزيع يدوي</h3><p class="muted">اختر العون والمنصب لتعديل التوزيع الحالي. التعديلات اليدوية لا تُحذف عند فتح الصفحة.</p>
 <label>العون</label><select id="manualGuard"></select><label>المنصب</label><select id="manualPost"></select><button class="action" onclick="manualAssign()">حفظ التعديل اليدوي</button></div></section>
-
 <section id="absence" class="panel"><div class="card"><h2>العطل والغيابات</h2>
 <label>العون</label><select id="absenceGuard"></select><div class="row"><div><label>النوع</label><select id="absenceType"><option>عطلة سنوية</option><option>عطلة مرضية</option><option>غياب</option><option>رخصة</option></select></div><div><label>من تاريخ</label><input id="absenceFrom" type="date"></div><div><label>إلى تاريخ</label><input id="absenceTo" type="date"></div></div>
 <label>ملاحظات</label><input id="absenceNote"><button class="action" onclick="addAbsence()">تسجيل الحالة</button><div id="absenceList"></div></div></section>
-
 <section id="leaders" class="panel"><div class="card"><h2>المسؤولون</h2>
 <label>اسم رئيس الأمن (مستقل عن الأفواج)</label><input id="securityLeader" placeholder="اسم رئيس الأمن">
 <label>أيام عمل رئيس الأمن</label><input value="الأحد إلى الخميس، 08:00–16:00 (الجمعة والسبت راحة)" disabled>
 <button class="action" onclick="saveLeaders()">حفظ رئيس الأمن</button><div id="leadersTeams"></div></div></section>
-
 <section id="backup" class="panel"><div class="card"><h2>النسخ الاحتياطي والاسترجاع</h2>
 <div class="notice">احفظ نسخة احتياطية بانتظام، خصوصاً قبل تحديث التطبيق أو تغيير الهاتف. لا تحذف التطبيق قبل التأكد من وجود ملف النسخة الاحتياطية.</div>
 <button class="action" onclick="exportBackup()">تصدير نسخة احتياطية</button>
@@ -123,7 +115,6 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:white}th,td{
 <button class="action secondary" onclick="importBackup()">استرجاع البيانات من الملف</button>
 <p id="backupStatus" class="muted">البيانات محفوظة محلياً على هذا الهاتف.</p>
 </div></section>
-
 <section id="printing" class="panel"><div class="card"><h2>الطباعة الشهرية</h2><div class="row"><div><label>الشهر</label><select id="printMonth"></select></div><div><label>السنة</label><input id="printYear" type="number" min="2020" max="2100"></div></div>
 <button class="action" onclick="prepareMonthlyPrint()">إعداد الجدول الشهري</button><button class="action secondary" onclick="printReport()">طباعة / حفظ PDF</button><p class="muted">الطباعة مهيأة للورق A4 بالعرض. قد تحتاج الأسماء الكثيرة إلى أكثر من صفحة للحفاظ على وضوحها.</p></div></section>
 <div id="printArea" style="display:none"></div>
@@ -153,29 +144,104 @@ function renderSchedule(){let date=document.getElementById('scheduleDate').value
 function autoAssign(){let date=document.getElementById('assignDate').value||new Date().toISOString().slice(0,10),shift=document.getElementById('assignShift').value,s=scheduleFor(date),team=shift==='day'?s.day:s.night;if(!team)return alert('أضف الأفواج وحدد الدورة');let guards=teamGuards(team.id,date);if(!guards.length)return alert('لا يوجد أعوان متاحون في هذا الفوج');let key=date+'_'+shift,old=data.assignments[key]||[],manual=old.filter(a=>a.manual);let used=new Set(manual.map(a=>a.guard));let available=guards.filter(g=>!used.has(g.id));let arr=[...manual];let cursor=(data.lastAuto[team.id]||0)%Math.max(1,available.length);data.posts.forEach(p=>{let existing=arr.filter(a=>a.post===p.id).length;for(let i=existing;i<p.count;i++){if(!available.length)break;let g=available[cursor%available.length];cursor++;arr.push({guard:g.id,post:p.id,manual:false})}});data.lastAuto[team.id]=cursor;data.assignments[key]=arr;save();renderAssignments();alert('تم إنشاء التوزيع الآلي مع الاحتفاظ بالتعديلات اليدوية')}
 function renderAssignments(){let date=document.getElementById('assignDate').value||new Date().toISOString().slice(0,10),shift=document.getElementById('assignShift').value,key=date+'_'+shift,s=scheduleFor(date),team=shift==='day'?s.day:s.night,arr=data.assignments[key]||[];document.getElementById('assignInfo').textContent=team?'الفوج المحدد: '+team.name:'أضف الأفواج أولاً';let html='<div class="tablewrap"><table><tr><th>المنصب</th><th>العون</th><th>نوع التعديل</th></tr>';arr.forEach(a=>{let p=data.posts.find(x=>x.id===a.post),g=data.guards.find(x=>x.id===a.guard);html+=`<tr><td>${esc(p?.name||'—')}</td><td>${esc(g?.name||'—')}</td><td>${a.manual?'يدوي':'آلي'}</td></tr>`});document.getElementById('assignmentResult').innerHTML=html+'</table></div>'}
 function manualAssign(){let date=document.getElementById('assignDate').value||new Date().toISOString().slice(0,10),shift=document.getElementById('assignShift').value,g=document.getElementById('manualGuard').value,p=document.getElementById('manualPost').value;if(!g||!p)return alert('اختر العون والمنصب');let key=date+'_'+shift,arr=data.assignments[key]||[];arr=arr.filter(a=>a.post!==p&&a.guard!==g);arr.push({guard:g,post:p,manual:true});data.assignments[key]=arr;save();renderAssignments()}
-function addAbsence(){let guard=document.getElementById('absenceGuard').value,from=document.getElementById('absenceFrom').value,to=document.getElementById('absenceTo').value;if(!guard||!from||!to||to<from)return alert('تحقق من العون والتواريخ');data.absences.push({id:'a'+Date.now(),guard,from,to,type:document.getElementById('absenceType').value,note:document.getElementById('absenceNote').value});save();alert('تم تسجيل الحالة، وسيظهر العون في جدول المناوبة مع بيان العطلة أو الغياب.');}
+function addAbsence(){let guard=document.getElementById('absenceGuard').value,from=document.getElementById('absenceFrom').value,to=document.getElementById('absenceTo').value;if(!guard||!from||!to||to<from)return alert('تحقق من العون والتواريخ');data.absences.push({id:'a'+Date.now(),guard,from,to,type:document.getElementById('absenceType').value,note:document.getElementById('absenceNote').value});save();alert('تم تسجيل الحالة، وسيظهر العون في جدول المناوبة مع بيان العطلة أو الغياب.')}
 function delAbsence(id){data.absences=data.absences.filter(a=>a.id!==id);save()}
 function saveLeaders(){data.securityLeader=document.getElementById('securityLeader').value.trim();save();alert('تم حفظ رئيس الأمن')}
-function exportBackup(){let payload=JSON.stringify({...data,backupVersion:2,exportedAt:new Date().toISOString()},null,2),filename='MilaPrevention-backup-'+new Date().toISOString().slice(0,10)+'.json';try{if(window.AndroidBackup&&typeof window.AndroidBackup.save==='function'){window.AndroidBackup.save(payload,filename);document.getElementById('backupStatus').textContent='تم إرسال النسخة إلى نظام الحفظ في الهاتف.';return}let blob=new Blob([payload],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},3000);document.getElementById('backupStatus').textContent='تم طلب تنزيل النسخة. إذا لم يظهر الملف في التنزيلات، يجب تفعيل جسر الحفظ في MainActivity.'}catch(e){document.getElementById('backupStatus').textContent='فشل إنشاء النسخة: '+e.message;alert('تعذر إنشاء ملف النسخة الاحتياطية')}}
-function importBackup(){let f=document.getElementById('backupFile').files[0];if(!f)return alert('اختر ملف النسخة أولاً');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.teams)||!Array.isArray(x.guards)||!Array.isArray(x.posts))throw Error();if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟'))return;data={...data,...x};delete data.backupVersion;delete data.exportedAt;save();document.getElementById('backupStatus').textContent='تم استرجاع البيانات بنجاح.';alert('تم الاسترجاع')}catch(e){alert('الملف غير صالح أو ليس نسخة احتياطية لهذا التطبيق')}};r.readAsText(f)}
-function prepareMonthlyPrint(){let month=+document.getElementById('printMonth').value,year=+document.getElementById('printYear').value,days=new Date(year,month+1,0).getDate(),html=`<h2>جدول المناوبة الشهري — معهد التكوين شبه طبي ميلة — ${month+1}/${year}</h2><p>رئيس الأمن: ${esc(data.securityLeader||'غير محدد')} — الأحد إلى الخميس 08:00–16:00، الجمعة والسبت راحة</p><table><tr><th>التاريخ</th><th>فوج النهار</th><th>أعوان النهار وتوزيعهم</th><th>فوج الليل</th><th>أعوان الليل وتوزيعهم</th><th>الأفواج في راحة</th></tr>`;for(let d=1;d<=days;d++){let date=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,s=scheduleFor(date);if(!s.day)continue;let names=(shift)=>{let k=date+'_'+shift;return(data.assignments[k]||[]).map(a=>{let g=data.guards.find(x=>x.id===a.guard),p=data.posts.find(x=>x.id===a.post);return g&&p?esc(g.name)+' — '+esc(p.name):''}).filter(Boolean).join('<br>')};let rosterText=(teamId)=>data.guards.filter(g=>g.team===teamId).map(g=>{let a=absenceFor(g.id,date);return esc(g.name)+(a?' — '+esc(a.type):' — متاح')}).join('<br>');let dayNames=rosterText(s.day.id),nightNames=rosterText(s.night.id);html+=`<tr><td>${d}</td><td>${esc(s.day.name)}</td><td>${names('day')||dayNames||'—'}</td><td>${esc(s.night.name)}</td><td>${names('night')||nightNames||'—'}</td><td>${s.rest.map(t=>esc(t.name)).join('، ')||'—'}</td></tr>`}html+='</table>';document.getElementById('printArea').innerHTML=html;document.getElementById('printArea').style.display='block';document.getElementById('backupStatus').textContent='';}
+function exportBackup(){
+    let payload=JSON.stringify({...data,backupVersion:2,exportedAt:new Date().toISOString()},null,2);
+    let filename='MilaPrevention-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    try{
+        if(window.AndroidBackup&&typeof window.AndroidBackup.saveBackup==='function'){
+            window.AndroidBackup.saveBackup(payload);
+            document.getElementById('backupStatus').textContent='اختر مكان حفظ النسخة الاحتياطية على هاتفك.';
+            return;
+        }
+        let blob=new Blob([payload],{type:'application/json'});
+        let url=URL.createObjectURL(blob);
+        let a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),3000);
+        document.getElementById('backupStatus').textContent='تم تجهيز ملف النسخة الاحتياطية.';
+    }catch(e){
+        document.getElementById('backupStatus').textContent='فشل إنشاء النسخة: '+e.message;
+        alert('تعذر إنشاء ملف النسخة الاحتياطية');
+    }
+}
+function applyBackup(jsonText){
+    try{
+        let x=JSON.parse(jsonText);
+        if(!x||!Array.isArray(x.teams)||!Array.isArray(x.guards)||!Array.isArray(x.posts))throw new Error('ملف غير صالح');
+        if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟'))return;
+        data={...data,...x};
+        delete data.backupVersion;delete data.exportedAt;
+        save();
+        document.getElementById('backupStatus').textContent='تم استرجاع البيانات بنجاح.';
+        alert('تم الاسترجاع بنجاح');
+    }catch(e){alert('الملف غير صالح أو ليس نسخة احتياطية لهذا التطبيق.')}
+}
+function importBackupFromAndroid(json){applyBackup(json)}
+function importBackup(){
+    if(window.AndroidBackup&&typeof window.AndroidBackup.chooseBackup==='function'){
+        window.AndroidBackup.chooseBackup();
+        return;
+    }
+    let f=document.getElementById('backupFile').files[0];
+    if(!f)return alert('اختر ملف النسخة أولاً');
+    let r=new FileReader();r.onload=()=>applyBackup(r.result);r.readAsText(f);
+}
+function prepareMonthlyPrint(){
+    let month=+document.getElementById('printMonth').value,year=+document.getElementById('printYear').value;
+    let days=new Date(year,month+1,0).getDate();
+    let html=`<h2>جدول المناوبة الشهري — معهد التكوين شبه طبي ميلة — ${month+1}/${year}</h2><p>رئيس الأمن: ${esc(data.securityLeader||'غير محدد')} — الأحد إلى الخميس 08:00–16:00، الجمعة والسبت راحة</p><table><tr><th>التاريخ</th><th>فوج النهار</th><th>أعوان النهار وحالتهم ومناصبهم</th><th>فوج الليل</th><th>أعوان الليل وحالتهم ومناصبهم</th><th>الأفواج في راحة</th></tr>`;
+    for(let d=1;d<=days;d++){
+        let date=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        let s=scheduleFor(date);if(!s.day)continue;
+        let rosterText=(teamId,shift)=>{
+            let key=date+'_'+shift,assigned=data.assignments[key]||[];
+            return data.guards.filter(g=>g.team===teamId).map(g=>{
+                let a=absenceFor(g.id,date);
+                if(a)return esc(g.name)+' — '+esc(a.type);
+                let postNames=assigned.filter(x=>x.guard===g.id)
+                    .map(x=>data.posts.find(p=>p.id===x.post))
+                    .filter(Boolean).map(p=>p.name);
+                return esc(g.name)+' — '+(postNames.length?esc(postNames.join('، ')):'متاح');
+            }).join('<br>');
+        };
+        let dayNames=rosterText(s.day.id,'day');
+        let nightNames=rosterText(s.night.id,'night');
+        html+=`<tr><td>${d}</td><td>${esc(s.day.name)}</td><td>${dayNames||'—'}</td><td>${esc(s.night.name)}</td><td>${nightNames||'—'}</td><td>${s.rest.map(t=>esc(t.name)).join('، ')||'—'}</td></tr>`;
+    }
+    html+='</table>';
+    document.getElementById('printArea').innerHTML=html;
+    document.getElementById('printArea').style.display='block';
+}
 function printReport(){if(!document.getElementById('printArea').innerHTML)prepareMonthlyPrint();if(window.AndroidPrint&&AndroidPrint.print){AndroidPrint.print()}else window.print()}
-function refreshAll(){document.getElementById('countTeams').textContent=data.teams.length;document.getElementById('countGuards').textContent=data.guards.length;document.getElementById('countPosts').textContent=data.posts.length;
-options('guardTeam',data.teams,'اختر الفوج');options('firstTeam',data.teams,'اختر فوج البداية');options('absenceGuard',data.guards,'اختر العون');options('manualGuard',data.guards,'اختر العون');options('manualPost',data.posts,'اختر المنصب');
-document.getElementById('baseDate').value=data.baseDate;document.getElementById('firstTeam').value=data.firstTeam;document.getElementById('securityLeader').value=data.securityLeader;
-document.getElementById('teamList').innerHTML=data.teams.map(t=>`<div class="item">${esc(t.name)} <button class="action danger" onclick="delTeam('${t.id}')">حذف</button></div>`).join('');
-document.getElementById('guardList').innerHTML=data.guards.map(g=>`<div class="item"><span>${esc(g.name)} <span class="pill">${esc(data.teams.find(t=>t.id===g.team)?.name||'؟')}</span></span><button class="action danger" onclick="delGuard('${g.id}')">حذف</button></div>`).join('');
-document.getElementById('postList').innerHTML=data.posts.map(p=>`<div class="item">${esc(p.name)} — ${p.count} أعوان <button class="action danger" onclick="delPost('${p.id}')">حذف</button></div>`).join('');
-document.getElementById('absenceList').innerHTML=data.absences.map(a=>`<div class="item">${esc(data.guards.find(g=>g.id===a.guard)?.name||'؟')} — ${esc(a.type)} (${a.from} إلى ${a.to}) <button class="action danger" onclick="delAbsence('${a.id}')">حذف</button></div>`).join('');
-document.getElementById('securitySummary').textContent=data.securityLeader||'غير محدد';
-document.getElementById('leadersTeams').innerHTML='<p class="muted">رؤساء الأفواج: يمكن إضافتهم في تحديث الصلاحيات القادم. رئيس الأمن هنا مستقل عن الأفواج.</p>';
-let today=new Date().toISOString().slice(0,10),s=scheduleFor(today);document.getElementById('todaySchedule').textContent=s.day?`النهار: ${s.day.name} — الليل: ${s.night.name} — الراحة: ${s.rest.map(t=>t.name).join('، ')}`:'أضف الأفواج لإظهار المناوبة';
-renderSchedule();renderAssignments();}
+function refreshAll(){
+    document.getElementById('countTeams').textContent=data.teams.length;
+    document.getElementById('countGuards').textContent=data.guards.length;
+    document.getElementById('countPosts').textContent=data.posts.length;
+    options('guardTeam',data.teams,'اختر الفوج');options('firstTeam',data.teams,'اختر فوج البداية');
+    options('absenceGuard',data.guards,'اختر العون');options('manualGuard',data.guards,'اختر العون');options('manualPost',data.posts,'اختر المنصب');
+    document.getElementById('baseDate').value=data.baseDate;
+    document.getElementById('firstTeam').value=data.firstTeam;
+    document.getElementById('securityLeader').value=data.securityLeader;
+    document.getElementById('teamList').innerHTML=data.teams.map(t=>`<div class="item">${esc(t.name)} <button class="action danger" onclick="delTeam('${t.id}')">حذف</button></div>`).join('');
+    document.getElementById('guardList').innerHTML=data.guards.map(g=>`<div class="item"><span>${esc(g.name)} <span class="pill">${esc(data.teams.find(t=>t.id===g.team)?.name||'؟')}</span></span><button class="action danger" onclick="delGuard('${g.id}')">حذف</button></div>`).join('');
+    document.getElementById('postList').innerHTML=data.posts.map(p=>`<div class="item">${esc(p.name)} — ${p.count} أعوان <button class="action danger" onclick="delPost('${p.id}')">حذف</button></div>`).join('');
+    document.getElementById('absenceList').innerHTML=data.absences.map(a=>`<div class="item">${esc(data.guards.find(g=>g.id===a.guard)?.name||'؟')} — ${esc(a.type)} (${a.from} إلى ${a.to}) <button class="action danger" onclick="delAbsence('${a.id}')">حذف</button></div>`).join('');
+    document.getElementById('securitySummary').textContent=data.securityLeader||'غير محدد';
+    document.getElementById('leadersTeams').innerHTML='<p class="muted">رؤساء الأفواج: يمكن إضافتهم في تحديث الصلاحيات القادم. رئيس الأمن هنا مستقل عن الأفواج.</p>';
+    let today=new Date().toISOString().slice(0,10),s=scheduleFor(today);
+    document.getElementById('todaySchedule').textContent=s.day?`النهار: ${s.day.name} — الليل: ${s.night.name} — الراحة: ${s.rest.map(t=>t.name).join('، ')}`:'أضف الأفواج لإظهار المناوبة';
+    renderSchedule();renderAssignments();
+}
 load();
 let today=new Date().toISOString().slice(0,10);
 ['scheduleDate','assignDate'].forEach(id=>document.getElementById(id).value=today);
 for(let i=0;i<12;i++){let o=document.createElement('option');o.value=i;o.textContent=new Date(2024,i,1).toLocaleString('ar-DZ',{month:'long'});document.getElementById('printMonth').appendChild(o)}
-document.getElementById('printMonth').value=new Date().getMonth();document.getElementById('printYear').value=new Date().getFullYear();
+document.getElementById('printMonth').value=new Date().getMonth();
+document.getElementById('printYear').value=new Date().getFullYear();
 refreshAll();
 </script>
-</body></html>
+</body>
+</html>
