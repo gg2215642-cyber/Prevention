@@ -1,3 +1,4 @@
+
 package dz.mila.prevention;
 
 import android.app.Activity;
@@ -28,10 +29,6 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        webView.evaluateJavascript("goHome()", null);
     }
 }
