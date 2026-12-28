@@ -8,227 +8,217 @@
 <title>مناوبة أعوان الوقاية</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#eef3f7;
-  color:#17364b;
-}
-
-header {
-  background:#123b52;
-  color:white;
-  padding:23px 15px;
-  text-align:center;
-}
-
-header h1 {
-  font-size:21px;
-  margin:0 0 9px;
-}
-
-header p {
-  margin:0;
-  font-size:13px;
-  color:#d6e8f0;
-}
-
-.container { padding:16px; }
-
-.welcome {
-  background:white;
-  border-radius:14px;
-  padding:17px;
-  margin-bottom:17px;
-  box-shadow:0 3px 10px #00000010;
-}
-
-.welcome h2 {
-  margin:0 0 8px;
-  color:#176b87;
-  font-size:19px;
-}
-
-.welcome p {
-  margin:0;
-  line-height:1.7;
-  color:#617583;
-}
-
-.section-title {
-  font-size:18px;
-  margin:20px 0 13px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.menu-button {
-  border:0;
-  background:white;
-  border-radius:13px;
-  padding:19px 8px;
-  min-height:110px;
-  color:#17364b;
-  font-size:16px;
-  font-weight:bold;
-  box-shadow:0 3px 10px #00000010;
-  cursor:pointer;
-}
-
-.menu-button:active {
-  background:#dcecf3;
-}
-
-.menu-button span {
-  display:block;
-  font-size:27px;
-  margin-bottom:10px;
-}
-
-.content {
-  background:white;
-  border-radius:14px;
-  padding:20px;
-  margin-top:15px;
-  min-height:160px;
-}
-
-.content h2 {
-  color:#176b87;
-}
-
-.back {
-  background:#176b87;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:12px 22px;
-  font-size:15px;
-  cursor:pointer;
-}
-
-footer {
-  text-align:center;
-  color:#718492;
-  font-size:12px;
-  padding:22px 10px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f7;color:#17364b}
+header{background:#123b52;color:white;padding:22px 12px;text-align:center}
+header h1{font-size:20px;margin:0 0 8px}
+header p{margin:0;font-size:13px;color:#d6e8f0}
+.container{padding:15px}
+.welcome,.content{background:white;border-radius:14px;padding:17px;margin-bottom:15px;box-shadow:0 3px 10px #00000010}
+.welcome h2,.content h2{color:#176b87;margin-top:0}
+.welcome p{line-height:1.7;color:#617583}
+.section-title{font-size:18px;margin:20px 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-button{border:0;background:white;border-radius:13px;padding:18px 7px;min-height:105px;color:#17364b;font-size:15px;font-weight:bold;box-shadow:0 3px 10px #00000010;cursor:pointer}
+.menu-button span{display:block;font-size:26px;margin-bottom:10px}
+.menu-button:active{background:#dcecf3}
+.back,.add,.edit,.delete{border:0;border-radius:8px;padding:11px 14px;font-size:14px;cursor:pointer}
+.back{background:#176b87;color:white}
+.add{background:#176b87;color:white;width:100%;margin:8px 0 15px}
+.edit{background:#e6f0f5;color:#123b52}
+.delete{background:#fde8e8;color:#a32222}
+input{width:100%;padding:13px;border:1px solid #cbd8df;border-radius:9px;font-size:16px;margin:8px 0 12px}
+.team{background:#f5f8fa;border:1px solid #dce6eb;border-radius:11px;padding:14px;margin:10px 0}
+.team-name{font-weight:bold;font-size:18px;margin-bottom:12px}
+.team-actions{display:flex;gap:8px}
+.team-actions button{flex:1}
+.info{background:#e8f3f8;padding:12px;border-radius:9px;margin:12px 0;color:#24536b}
+footer{text-align:center;color:#718492;font-size:12px;padding:20px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>معهد التكوين شبه طبي ميلة</h1>
-  <p>نظام تسيير مناوبة أعوان الوقاية</p>
+<h1>معهد التكوين شبه طبي ميلة</h1>
+<p>نظام تسيير مناوبة أعوان الوقاية</p>
 </header>
 
 <div class="container">
 
-  <div id="home">
+<div id="home">
+<div class="welcome">
+<h2>مرحباً بك في نظام المناوبة</h2>
+<p>منصة تنظيم ومتابعة أعوان الوقاية وتسيير الأفواج والمناصب والمناوبات.</p>
+</div>
 
-    <div class="welcome">
-      <h2>مرحباً بك في نظام المناوبة</h2>
-      <p>
-        منصة تنظيم ومتابعة أعوان الوقاية،
-        وتسيير الأفواج والمناصب والمناوبات.
-      </p>
-    </div>
+<h3 class="section-title">لوحة التحكم الرئيسية</h3>
 
-    <h3 class="section-title">لوحة التحكم الرئيسية</h3>
+<div class="grid">
+<button class="menu-button" onclick="showTeams()"><span>👥</span>الأفواج</button>
+<button class="menu-button" onclick="showGuards()"><span>🧑‍✈️</span>الأعوان</button>
+<button class="menu-button" onclick="openSection('المناوبات')"><span>🕒</span>المناوبات</button>
+<button class="menu-button" onclick="openSection('المناصب')"><span>🏢</span>المناصب</button>
+<button class="menu-button" onclick="openSection('توزيع الأعوان')"><span>📋</span>توزيع الأعوان</button>
+<button class="menu-button" onclick="openSection('المسؤولون')"><span>🛡️</span>المسؤولون</button>
+<button class="menu-button" onclick="openSection('العطل والغيابات')"><span>📅</span>العطل والغيابات</button>
+<button class="menu-button" onclick="openSection('الطباعة')"><span>🖨️</span>الطباعة</button>
+</div>
+</div>
 
-    <div class="grid">
-
-      <button class="menu-button"
-        onclick="openSection('الأفواج','إدارة الأفواج الأربعة وإضافة أفواج جديدة.')">
-        <span>👥</span>
-        الأفواج
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('الأعوان','إضافة الأعوان وتعديل بياناتهم وحذفهم.')">
-        <span>🧑‍✈️</span>
-        الأعوان
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('المناوبات','عرض جدول المناوبات النهارية والليلية والراحة.')">
-        <span>🕒</span>
-        المناوبات
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('المناصب','إضافة المناصب وتعديلها حسب الحاجة.')">
-        <span>🏢</span>
-        المناصب
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('توزيع الأعوان','توزيع أعوان كل فوج على المناصب بواسطة رئيس الفوج.')">
-        <span>📋</span>
-        توزيع الأعوان
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('المسؤولون','إدارة رئيس الأمن ورؤساء الأفواج.')">
-        <span>🛡️</span>
-        المسؤولون
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('العطل والغيابات','تسجيل العطلة السنوية والمرضية والغياب والرخص.')">
-        <span>📅</span>
-        العطل والغيابات
-      </button>
-
-      <button class="menu-button"
-        onclick="openSection('الطباعة','طباعة جداول المناوبة والتوزيع والتقارير.')">
-        <span>🖨️</span>
-        الطباعة
-      </button>
-
-    </div>
-  </div>
-
-  <div id="page" style="display:none">
-    <div class="content">
-      <h2 id="pageTitle"></h2>
-      <p id="pageDescription"></p>
-      <p>هذا القسم سيتم تطويره في المراحل القادمة.</p>
-      <button class="back" onclick="goHome()">العودة للرئيسية</button>
-    </div>
-  </div>
+<div id="page" style="display:none">
+<div class="content">
+<h2 id="pageTitle"></h2>
+<div id="pageContent"></div>
+<button class="back" onclick="goHome()">العودة للرئيسية</button>
+</div>
+</div>
 
 </div>
 
 <footer>
-  نظام تسيير مناوبة أعوان الوقاية
-  <br>
-  معهد التكوين شبه طبي ميلة
+نظام تسيير مناوبة أعوان الوقاية
+<br>معهد التكوين شبه طبي ميلة
 </footer>
 
 <script>
 
-function openSection(title,description) {
-  document.getElementById("home").style.display="none";
-  document.getElementById("page").style.display="block";
+// قراءة البيانات المحفوظة أو إنشاء الأفواج الأولى
 
-  document.getElementById("pageTitle").textContent=title;
-  document.getElementById("pageDescription").textContent=description;
+function loadTeams(){
+try{
+let data=JSON.parse(localStorage.getItem("mila_teams"));
+if(Array.isArray(data)) return data;
+}catch(e){}
+return [
+{id:1,name:"الفوج A"},
+{id:2,name:"الفوج B"},
+{id:3,name:"الفوج C"},
+{id:4,name:"الفوج D"}
+];
 }
 
-function goHome() {
-  document.getElementById("page").style.display="none";
-  document.getElementById("home").style.display="block";
+let teams=loadTeams();
+let nextId=Math.max(0,...teams.map(t=>Number(t.id)||0))+1;
+
+function saveTeams(){
+localStorage.setItem("mila_teams",JSON.stringify(teams));
 }
+
+function showPage(title,content){
+document.getElementById("home").style.display="none";
+document.getElementById("page").style.display="block";
+document.getElementById("pageTitle").textContent=title;
+document.getElementById("pageContent").innerHTML=content;
+}
+
+function goHome(){
+document.getElementById("page").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+function openSection(name){
+showPage(name,"<p>سيتم تطوير هذا القسم في المراحل القادمة.</p>");
+}
+
+// إدارة الأفواج
+
+function showTeams(){
+let html=`
+<div class="info">عدد الأفواج الحالي: <strong>${teams.length}</strong></div>
+<label>اسم الفوج الجديد</label>
+<input id="newTeam" placeholder="مثال: الفوج E">
+<button class="add" onclick="addTeam()">+ إضافة فوج جديد</button>
+<h3>قائمة الأفواج</h3>
+<div id="teamList">`;
+
+teams.forEach(t=>{
+html+=`
+<div class="team">
+<div class="team-name">${escapeHTML(t.name)}</div>
+<div class="team-actions">
+<button class="edit" onclick="renameTeam(${t.id})">تعديل الاسم</button>
+<button class="delete" onclick="deleteTeam(${t.id})">حذف</button>
+</div>
+</div>`;
+});
+
+html+=`</div>`;
+showPage("إدارة الأفواج",html);
+}
+
+function addTeam(){
+let input=document.getElementById("newTeam");
+let name=input.value.trim();
+
+if(!name){
+alert("اكتب اسم الفوج أولاً");
+return;
+}
+
+if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){
+alert("هذا الفوج موجود مسبقاً");
+return;
+}
+
+teams.push({id:nextId++,name:name});
+saveTeams();
+showTeams();
+}
+
+function renameTeam(id){
+let team=teams.find(t=>t.id===id);
+if(!team)return;
+
+let name=prompt("اكتب الاسم الجديد للفوج:",team.name);
+if(name===null)return;
+
+name=name.trim();
+if(!name){
+alert("اسم الفوج لا يمكن أن يكون فارغاً");
+return;
+}
+
+if(teams.some(t=>t.id!==id && t.name.toLowerCase()===name.toLowerCase())){
+alert("هذا الاسم مستخدم لفوج آخر");
+return;
+}
+
+team.name=name;
+saveTeams();
+showTeams();
+}
+
+function deleteTeam(id){
+let team=teams.find(t=>t.id===id);
+if(!team)return;
+
+if(!confirm("هل تريد حذف "+team.name+"؟"))return;
+
+teams=teams.filter(t=>t.id!==id);
+saveTeams();
+showTeams();
+}
+
+// قسم الأعوان سيتم ربطه بالأفواج في المرحلة القادمة
+
+function showGuards(){
+showPage("إدارة الأعوان",
+`<div class="info">
+سنضيف هنا أسماء الأعوان ونربط كل عون بفوجه.
+</div>
+<p>عدد الأفواج المسجلة: ${teams.length}</p>
+<p>إدارة الأعوان قيد التطوير.</p>`);
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+
+saveTeams();
 
 </script>
-
 </body>
 </html>
