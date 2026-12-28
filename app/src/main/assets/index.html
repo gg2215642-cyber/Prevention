@@ -4,63 +4,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b52">
 <title>مناوبة أعوان الوقاية</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eef3f7;
-  color: #17364b;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eef3f7;
+  color:#17364b;
 }
 
 header {
-  background: #123b52;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
+  background:#123b52;
+  color:white;
+  padding:23px 15px;
+  text-align:center;
 }
 
 header h1 {
-  font-size: 23px;
-  margin: 0 0 10px;
+  font-size:21px;
+  margin:0 0 9px;
 }
 
 header p {
-  margin: 0;
-  color: #d6e8f0;
+  margin:0;
+  font-size:13px;
+  color:#d6e8f0;
 }
 
-.container {
-  padding: 18px;
+.container { padding:16px; }
+
+.welcome {
+  background:white;
+  border-radius:14px;
+  padding:17px;
+  margin-bottom:17px;
+  box-shadow:0 3px 10px #00000010;
 }
 
-.card {
-  background: white;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 15px;
-  box-shadow: 0 3px 10px #00000012;
+.welcome h2 {
+  margin:0 0 8px;
+  color:#176b87;
+  font-size:19px;
 }
 
-.card h2 {
-  font-size: 19px;
-  margin-top: 0;
-  color: #176b87;
+.welcome p {
+  margin:0;
+  line-height:1.7;
+  color:#617583;
 }
 
-.card p {
-  line-height: 1.8;
+.section-title {
+  font-size:18px;
+  margin:20px 0 13px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.menu-button {
+  border:0;
+  background:white;
+  border-radius:13px;
+  padding:19px 8px;
+  min-height:110px;
+  color:#17364b;
+  font-size:16px;
+  font-weight:bold;
+  box-shadow:0 3px 10px #00000010;
+  cursor:pointer;
+}
+
+.menu-button:active {
+  background:#dcecf3;
+}
+
+.menu-button span {
+  display:block;
+  font-size:27px;
+  margin-bottom:10px;
+}
+
+.content {
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  margin-top:15px;
+  min-height:160px;
+}
+
+.content h2 {
+  color:#176b87;
+}
+
+.back {
+  background:#176b87;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 22px;
+  font-size:15px;
+  cursor:pointer;
 }
 
 footer {
-  text-align: center;
-  padding: 20px;
-  color: #687d8a;
+  text-align:center;
+  color:#718492;
+  font-size:12px;
+  padding:22px 10px;
 }
 </style>
 </head>
@@ -74,26 +131,104 @@ footer {
 
 <div class="container">
 
-  <div class="card">
-    <h2>مرحباً بكم</h2>
-    <p>منصة تنظيم ومتابعة أعوان الوقاية والمناوبات.</p>
+  <div id="home">
+
+    <div class="welcome">
+      <h2>مرحباً بك في نظام المناوبة</h2>
+      <p>
+        منصة تنظيم ومتابعة أعوان الوقاية،
+        وتسيير الأفواج والمناصب والمناوبات.
+      </p>
+    </div>
+
+    <h3 class="section-title">لوحة التحكم الرئيسية</h3>
+
+    <div class="grid">
+
+      <button class="menu-button"
+        onclick="openSection('الأفواج','إدارة الأفواج الأربعة وإضافة أفواج جديدة.')">
+        <span>👥</span>
+        الأفواج
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('الأعوان','إضافة الأعوان وتعديل بياناتهم وحذفهم.')">
+        <span>🧑‍✈️</span>
+        الأعوان
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('المناوبات','عرض جدول المناوبات النهارية والليلية والراحة.')">
+        <span>🕒</span>
+        المناوبات
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('المناصب','إضافة المناصب وتعديلها حسب الحاجة.')">
+        <span>🏢</span>
+        المناصب
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('توزيع الأعوان','توزيع أعوان كل فوج على المناصب بواسطة رئيس الفوج.')">
+        <span>📋</span>
+        توزيع الأعوان
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('المسؤولون','إدارة رئيس الأمن ورؤساء الأفواج.')">
+        <span>🛡️</span>
+        المسؤولون
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('العطل والغيابات','تسجيل العطلة السنوية والمرضية والغياب والرخص.')">
+        <span>📅</span>
+        العطل والغيابات
+      </button>
+
+      <button class="menu-button"
+        onclick="openSection('الطباعة','طباعة جداول المناوبة والتوزيع والتقارير.')">
+        <span>🖨️</span>
+        الطباعة
+      </button>
+
+    </div>
   </div>
 
-  <div class="card">
-    <h2>الأفواج</h2>
-    <p>إدارة أربعة أفواج من أعوان الوقاية.</p>
-  </div>
-
-  <div class="card">
-    <h2>المناوبات</h2>
-    <p>تنظيم العمل النهاري والليلي وفترات الراحة.</p>
+  <div id="page" style="display:none">
+    <div class="content">
+      <h2 id="pageTitle"></h2>
+      <p id="pageDescription"></p>
+      <p>هذا القسم سيتم تطويره في المراحل القادمة.</p>
+      <button class="back" onclick="goHome()">العودة للرئيسية</button>
+    </div>
   </div>
 
 </div>
 
 <footer>
+  نظام تسيير مناوبة أعوان الوقاية
+  <br>
   معهد التكوين شبه طبي ميلة
 </footer>
+
+<script>
+
+function openSection(title,description) {
+  document.getElementById("home").style.display="none";
+  document.getElementById("page").style.display="block";
+
+  document.getElementById("pageTitle").textContent=title;
+  document.getElementById("pageDescription").textContent=description;
+}
+
+function goHome() {
+  document.getElementById("page").style.display="none";
+  document.getElementById("home").style.display="block";
+}
+
+</script>
 
 </body>
 </html>
