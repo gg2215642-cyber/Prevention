@@ -1,396 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#123b52">
-<title>مناوبة أعوان الوقاية</title>
+<title>مناوبة أعوان الوقاية - معهد التكوين شبه طبي ميلة</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f7;color:#17364b}
-header{background:#123b52;color:white;padding:22px 12px;text-align:center}
-header h1{font-size:20px;margin:0 0 8px}
-header p{margin:0;font-size:13px;color:#d6e8f0}
-.container{padding:15px}
-.welcome,.content{background:white;border-radius:14px;padding:17px;margin-bottom:15px;box-shadow:0 3px 10px #00000010}
-.welcome h2,.content h2{color:#176b87;margin-top:0}
-.welcome p{line-height:1.7;color:#617583}
-.section-title{font-size:18px;margin:20px 0 13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu-button{border:0;background:white;border-radius:13px;padding:18px 7px;min-height:105px;color:#17364b;font-size:15px;font-weight:bold;box-shadow:0 3px 10px #00000010;cursor:pointer}
-.menu-button span{display:block;font-size:26px;margin-bottom:10px}
-.back,.add,.edit,.delete{border:0;border-radius:8px;padding:11px 14px;font-size:14px;cursor:pointer}
-.back{background:#176b87;color:white}
-.add{background:#176b87;color:white;width:100%;margin:8px 0 15px}
-.edit{background:#e6f0f5;color:#123b52}
-.delete{background:#fde8e8;color:#a32222}
-input,select{width:100%;padding:13px;border:1px solid #cbd8df;border-radius:9px;font-size:16px;margin:7px 0 13px;background:white}
-label{font-weight:bold;font-size:14px}
-.team,.guard,.post{background:#f5f8fa;border:1px solid #dce6eb;border-radius:11px;padding:14px;margin:10px 0}
-.team-name,.guard-name,.post-name{font-weight:bold;font-size:17px;margin-bottom:10px}
-.team-actions{display:flex;gap:8px}
-.team-actions button{flex:1}
-.info{background:#e8f3f8;padding:12px;border-radius:9px;margin:12px 0;color:#24536b}
-.small{font-size:13px;color:#657b89;line-height:1.8}
-footer{text-align:center;color:#718492;font-size:12px;padding:20px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef3f7;color:#17364b}header{background:#123b52;color:#fff;padding:20px 12px;text-align:center}header h1{font-size:20px;margin:0 0 7px}header p{margin:0;color:#d6e8f0;font-size:13px}.container{padding:13px;max-width:900px;margin:auto}.panel,.welcome,.content{background:#fff;border-radius:14px;padding:15px;margin-bottom:13px;box-shadow:0 3px 10px #0001}.welcome h2,.content h2{margin-top:0;color:#176b87}.welcome p,.small{line-height:1.7;color:#637987}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-button{border:0;background:#fff;border-radius:13px;padding:15px 6px;min-height:94px;color:#17364b;font-size:14px;font-weight:bold;box-shadow:0 3px 10px #0001}.menu-button span{display:block;font-size:25px;margin-bottom:8px}.btn{border:0;border-radius:8px;padding:11px 13px;font-size:14px;cursor:pointer;margin:3px}.primary,.back{background:#176b87;color:white}.add{background:#176b87;color:white;width:100%;margin:8px 0 14px}.edit{background:#e6f0f5;color:#123b52}.danger{background:#fde8e8;color:#a32222}.muted{background:#edf1f4;color:#334}.wide{width:100%}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8df;border-radius:9px;font-size:16px;margin:6px 0 12px;background:white;color:#17364b}textarea{min-height:85px}label{font-weight:bold;font-size:14px;display:block}.info{background:#e8f3f8;padding:11px;border-radius:9px;margin:10px 0;color:#24536b;line-height:1.7}.item{background:#f5f8fa;border:1px solid #dce6eb;border-radius:11px;padding:12px;margin:9px 0}.item strong{font-size:16px}.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.actions .btn{flex:1}.section-title{margin:18px 0 10px;font-size:17px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e6f0f5;font-size:12px;margin:2px}.day{background:#e7f5ed;color:#17633c}.night{background:#e9eaff;color:#333a86}.rest{background:#eee;color:#555}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}th,td{border:1px solid #d7e1e6;padding:8px;text-align:center}th{background:#eaf2f6}.empty{padding:15px;text-align:center;color:#758895}.hidden{display:none}footer{text-align:center;color:#718492;font-size:12px;padding:16px}.hint{font-size:12px;color:#687d89;line-height:1.7}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs .btn{flex:1}.stat{font-size:23px;font-weight:bold;color:#176b87}.print-only{display:none}@media print{header,.no-print,footer{display:none!important}body{background:#fff}.container{padding:0;max-width:none}.panel,.content{box-shadow:none;border:0}.print-only{display:block}table{min-width:0;font-size:10px}th,td{padding:5px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>معهد التكوين شبه طبي ميلة</h1>
-<p>نظام تسيير مناوبة أعوان الوقاية</p>
-</header>
-
+<header><h1>معهد التكوين شبه طبي ميلة</h1><p>نظام تسيير مناوبة أعوان الوقاية</p></header>
 <div class="container">
 <div id="home">
-<div class="welcome">
-<h2>مرحباً بك في نظام المناوبة</h2>
-<p>منصة تنظيم ومتابعة أعوان الوقاية وتسيير الأفواج والمناصب والمناوبات.</p>
+ <div class="welcome"><h2>مرحباً بك في نظام المناوبة</h2><p>إدارة الأفواج والأعوان والمناوبات والمناصب والتوزيع والعطل والطباعة والنسخ الاحتياطي.</p><div class="row"><div><div class="stat" id="statGuards">0</div><div class="hint">عون مسجل</div></div><div><div class="stat" id="statPosts">0</div><div class="hint">منصب مسجل</div></div></div></div>
+ <div class="grid">
+ <button class="menu-button" onclick="showTeams()"><span>👥</span>الأفواج</button>
+ <button class="menu-button" onclick="showGuards()"><span>🧑‍✈️</span>الأعوان</button>
+ <button class="menu-button" onclick="showSchedule()"><span>🕒</span>المناوبات</button>
+ <button class="menu-button" onclick="showPosts()"><span>🏢</span>المناصب</button>
+ <button class="menu-button" onclick="showAssignments()"><span>📋</span>توزيع الأعوان</button>
+ <button class="menu-button" onclick="showLeaders()"><span>🛡️</span>المسؤولون</button>
+ <button class="menu-button" onclick="showAbsences()"><span>📅</span>العطل والغيابات</button>
+ <button class="menu-button" onclick="showPrint()"><span>🖨️</span>الطباعة</button>
+ <button class="menu-button" onclick="showBackup()"><span>💾</span>النسخ الاحتياطي</button>
+ <button class="menu-button" onclick="showSettings()"><span>⚙️</span>الإعدادات</button>
+ </div>
 </div>
-
-<h3 class="section-title">لوحة التحكم الرئيسية</h3>
-<div class="grid">
-<button class="menu-button" onclick="showTeams()"><span>👥</span>الأفواج</button>
-<button class="menu-button" onclick="showGuards()"><span>🧑‍✈️</span>الأعوان</button>
-<button class="menu-button" onclick="openSection('المناوبات')"><span>🕒</span>المناوبات</button>
-<button class="menu-button" onclick="showPosts()"><span>🏢</span>المناصب</button>
-<button class="menu-button" onclick="openSection('توزيع الأعوان')"><span>📋</span>توزيع الأعوان</button>
-<button class="menu-button" onclick="openSection('المسؤولون')"><span>🛡️</span>المسؤولون</button>
-<button class="menu-button" onclick="openSection('العطل والغيابات')"><span>📅</span>العطل والغيابات</button>
-<button class="menu-button" onclick="openSection('الطباعة')"><span>🖨️</span>الطباعة</button>
-</div>
-</div>
-
-<div id="page" style="display:none">
-<div class="content">
-<h2 id="pageTitle"></h2>
-<div id="pageContent"></div>
-<button class="back" onclick="goHome()">العودة للرئيسية</button>
-</div>
-</div>
-</div>
-
-<footer>
-نظام تسيير مناوبة أعوان الوقاية
-<br>معهد التكوين شبه طبي ميلة
-</footer>
-
+<div id="page" class="hidden"><div class="content"><h2 id="pageTitle"></h2><div id="pageContent"></div><button class="btn back wide no-print" onclick="goHome()">العودة للرئيسية</button></div></div>
+</div><footer>نظام تسيير مناوبة أعوان الوقاية - معهد التكوين شبه طبي ميلة</footer>
 <script>
-
-// تحميل الأفواج القديمة
-
-function loadArray(key,fallback){
-try{
-let data=JSON.parse(localStorage.getItem(key));
-if(Array.isArray(data))return data;
-}catch(e){}
-return fallback;
-}
-
-let teams=loadArray("mila_teams",[
-{id:1,name:"الفوج A"},
-{id:2,name:"الفوج B"},
-{id:3,name:"الفوج C"},
-{id:4,name:"الفوج D"}
-]);
-
-let guards=loadArray("mila_guards",[]);
-
-let posts=loadArray("mila_posts",[]);
-
-let nextTeamId=Math.max(0,...teams.map(x=>Number(x.id)||0))+1;
-let nextGuardId=Math.max(0,...guards.map(x=>Number(x.id)||0))+1;
-let nextPostId=Math.max(0,...posts.map(x=>Number(x.id)||0))+1;
-
-function saveTeams(){
-localStorage.setItem("mila_teams",JSON.stringify(teams));
-}
-function saveGuards(){
-localStorage.setItem("mila_guards",JSON.stringify(guards));
-}
-function savePosts(){
-localStorage.setItem("mila_posts",JSON.stringify(posts));
-}
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function showPage(title,content){
-document.getElementById("home").style.display="none";
-document.getElementById("page").style.display="block";
-document.getElementById("pageTitle").textContent=title;
-document.getElementById("pageContent").innerHTML=content;
-}
-
-function goHome(){
-document.getElementById("page").style.display="none";
-document.getElementById("home").style.display="block";
-}
-
-function openSection(name){
-showPage(name,"<p>سيتم تطوير هذا القسم في المراحل القادمة.</p>");
-}
-
-// الأفواج
-
-function showTeams(){
-let html=`
-<div class="info">عدد الأفواج: ${teams.length}</div>
-<label>اسم الفوج الجديد</label>
-<input id="newTeam" placeholder="مثال: الفوج E">
-<button class="add" onclick="addTeam()">+ إضافة فوج</button>
-<h3>قائمة الأفواج</h3>`;
-
-teams.forEach(t=>{
-html+=`
-<div class="team">
-<div class="team-name">${escapeHTML(t.name)}</div>
-<p class="small">عدد الأعوان: ${guards.filter(g=>g.teamId===t.id).length}</p>
-<div class="team-actions">
-<button class="edit" onclick="renameTeam(${t.id})">تعديل</button>
-<button class="delete" onclick="deleteTeam(${t.id})">حذف</button>
-</div>
-</div>`;
-});
-showPage("إدارة الأفواج",html);
-}
-
-function addTeam(){
-let name=document.getElementById("newTeam").value.trim();
-if(!name)return alert("أدخل اسم الفوج");
-if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase()))
-return alert("الفوج موجود مسبقاً");
-teams.push({id:nextTeamId++,name});
-saveTeams();
-showTeams();
-}
-
-function renameTeam(id){
-let t=teams.find(x=>x.id===id);
-if(!t)return;
-let name=prompt("الاسم الجديد:",t.name);
-if(name===null)return;
-name=name.trim();
-if(!name)return alert("الاسم مطلوب");
-if(teams.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))
-return alert("الاسم مستخدم");
-t.name=name;
-saveTeams();
-showTeams();
-}
-
-function deleteTeam(id){
-let t=teams.find(x=>x.id===id);
-if(!t)return;
-if(guards.some(g=>g.teamId===id))
-return alert("لا يمكن حذف فوج لديه أعوان.");
-if(!confirm("حذف "+t.name+"؟"))return;
-teams=teams.filter(x=>x.id!==id);
-saveTeams();
-showTeams();
-}
-
-// الأعوان
-
-function showGuards(){
-let html=`
-<div class="info">إجمالي الأعوان: ${guards.length}</div>
-<button class="add" onclick="guardForm()">+ إضافة عون جديد</button>
-<label>تصفية حسب الفوج</label>
-<select id="filterTeam" onchange="filterGuards()">
-<option value="all">جميع الأفواج</option>
-${teams.map(t=>`<option value="${t.id}">${escapeHTML(t.name)}</option>`).join("")}
-</select>
-<div id="guardList"></div>`;
-showPage("إدارة الأعوان",html);
-filterGuards();
-}
-
-function guardForm(id){
-let g=id?guards.find(x=>x.id===id):null;
-let html=`
-<h3>${g?"تعديل بيانات العون":"إضافة عون جديد"}</h3>
-<label>الاسم</label>
-<input id="firstName" value="${g?escapeHTML(g.firstName):""}">
-<label>اللقب</label>
-<input id="lastName" value="${g?escapeHTML(g.lastName):""}">
-<label>رقم الموظف</label>
-<input id="employeeNumber" value="${g?escapeHTML(g.employeeNumber):""}">
-<label>الصفة المهنية</label>
-<input id="professionalStatus" value="${g?escapeHTML(g.professionalStatus):""}">
-<label>الفوج</label>
-<select id="guardTeam">
-${teams.map(t=>`<option value="${t.id}" ${g&&g.teamId===t.id?"selected":""}>${escapeHTML(t.name)}</option>`).join("")}
-</select>
-<button class="add" onclick="saveGuard(${g?g.id:"null"})">حفظ البيانات</button>`;
-showPage("بيانات العون",html);
-}
-
-function saveGuard(id){
-let firstName=document.getElementById("firstName").value.trim();
-let lastName=document.getElementById("lastName").value.trim();
-let employeeNumber=document.getElementById("employeeNumber").value.trim();
-let professionalStatus=document.getElementById("professionalStatus").value.trim();
-let teamId=Number(document.getElementById("guardTeam").value);
-
-if(!firstName||!lastName||!employeeNumber||!professionalStatus||!teamId)
-return alert("يرجى ملء جميع المعلومات");
-
-if(guards.some(g=>g.id!==id&&g.employeeNumber.toLowerCase()===employeeNumber.toLowerCase()))
-return alert("رقم الموظف مسجل مسبقاً");
-
-let data={firstName,lastName,employeeNumber,professionalStatus,teamId};
-
-if(id===null){
-data.id=nextGuardId++;
-guards.push(data);
-}else{
-let i=guards.findIndex(g=>g.id===id);
-if(i<0)return;
-guards[i]={...guards[i],...data};
-}
-saveGuards();
-showGuards();
-}
-
-function filterGuards(){
-let select=document.getElementById("filterTeam");
-let list=document.getElementById("guardList");
-if(!select||!list)return;
-let value=select.value;
-let filtered=value==="all"?guards:guards.filter(g=>g.teamId===Number(value));
-if(!filtered.length){
-list.innerHTML="<div class='info'>لا يوجد أعوان مسجلون.</div>";
-return;
-}
-list.innerHTML=filtered.map(g=>{
-let t=teams.find(x=>x.id===g.teamId);
-return `
-<div class="guard">
-<div class="guard-name">${escapeHTML(g.firstName)} ${escapeHTML(g.lastName)}</div>
-<p class="small">
-رقم الموظف: ${escapeHTML(g.employeeNumber)}<br>
-الصفة: ${escapeHTML(g.professionalStatus)}<br>
-الفوج: ${t?escapeHTML(t.name):"غير محدد"}
-</p>
-<div class="team-actions">
-<button class="edit" onclick="guardForm(${g.id})">تعديل</button>
-<button class="delete" onclick="deleteGuard(${g.id})">حذف</button>
-</div>
-</div>`;
-}).join("");
-}
-
-function deleteGuard(id){
-if(!confirm("هل تريد حذف هذا العون؟"))return;
-guards=guards.filter(g=>g.id!==id);
-saveGuards();
-showGuards();
-}
-
-// إدارة المناصب
-
-function showPosts(){
-let html=`
-<div class="info">
-عدد المناصب المسجلة: <strong>${posts.length}</strong>
-</div>
-
-<button class="add" onclick="postForm()">+ إضافة منصب جديد</button>
-
-<h3>قائمة المناصب</h3>
-<div id="postList"></div>`;
-
-showPage("إدارة المناصب",html);
-renderPosts();
-}
-
-function renderPosts(){
-let list=document.getElementById("postList");
-if(!list)return;
-
-if(posts.length===0){
-list.innerHTML="<div class='info'>لا توجد مناصب مسجلة حالياً. أضف أول منصب.</div>";
-return;
-}
-
-list.innerHTML=posts.map(p=>`
-<div class="post">
-<div class="post-name">${escapeHTML(p.name)}</div>
-<p class="small">
-عدد الأعوان المطلوب: ${p.required}
-</p>
-<div class="team-actions">
-<button class="edit" onclick="postForm(${p.id})">تعديل</button>
-<button class="delete" onclick="deletePost(${p.id})">حذف</button>
-</div>
-</div>
-`).join("");
-}
-
-function postForm(id){
-let p=id?posts.find(x=>x.id===id):null;
-
-let html=`
-<h3>${p?"تعديل المنصب":"إضافة منصب جديد"}</h3>
-
-<label>اسم المنصب</label>
-<input id="postName" placeholder="مثال: البوابة الرئيسية"
-value="${p?escapeHTML(p.name):""}">
-
-<label>عدد الأعوان المطلوبين في هذا المنصب</label>
-<input id="postRequired" type="number" min="1" max="100"
-value="${p?p.required:1}">
-
-<button class="add" onclick="savePost(${p?p.id:"null"})">
-حفظ المنصب
-</button>`;
-
-showPage(p?"تعديل المنصب":"إضافة منصب",html);
-}
-
-function savePost(id){
-let name=document.getElementById("postName").value.trim();
-let required=Number(document.getElementById("postRequired").value);
-
-if(!name)return alert("أدخل اسم المنصب");
-if(!Number.isInteger(required)||required<1||required>100)
-return alert("أدخل عدداً صحيحاً بين 1 و100");
-
-if(posts.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase()))
-return alert("هذا المنصب موجود مسبقاً");
-
-if(id===null){
-posts.push({id:nextPostId++,name,required});
-}else{
-let p=posts.find(x=>x.id===id);
-if(!p)return;
-p.name=name;
-p.required=required;
-}
-
-savePosts();
-showPosts();
-}
-
-function deletePost(id){
-let p=posts.find(x=>x.id===id);
-if(!p)return;
-if(!confirm("هل تريد حذف المنصب: "+p.name+"؟"))return;
-posts=posts.filter(x=>x.id!==id);
-savePosts();
-showPosts();
-}
-
-saveTeams();
-saveGuards();
-savePosts();
-
+const $=id=>document.getElementById(id);
+function loadArray(k,d){try{let x=JSON.parse(localStorage.getItem(k));return Array.isArray(x)?x:d}catch(e){return d}}
+function loadObj(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+let teams=loadArray('mila_teams',[{id:1,name:'الفوج A'},{id:2,name:'الفوج B'},{id:3,name:'الفوج C'},{id:4,name:'الفوج D'}]);
+let guards=loadArray('mila_guards',[]),posts=loadArray('mila_posts',[]);
+let leaders=loadObj('mila_leaders',{security:'',team:{}}),absences=loadArray('mila_absences',[]),assignments=loadArray('mila_assignments',[]);
+let settings=loadObj('mila_settings',{baseDate:new Date().toISOString().slice(0,10),firstTeamId:teams[0]?.id||1});
+let ids={team:Math.max(0,...teams.map(x=>+x.id||0))+1,guard:Math.max(0,...guards.map(x=>+x.id||0))+1,post:Math.max(0,...posts.map(x=>+x.id||0))+1,absence:1};
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function saveAll(){save('mila_teams',teams);save('mila_guards',guards);save('mila_posts',posts);save('mila_leaders',leaders);save('mila_absences',absences);save('mila_assignments',assignments);save('mila_settings',settings)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function page(t,h){$('home').classList.add('hidden');$('page').classList.remove('hidden');$('pageTitle').textContent=t;$('pageContent').innerHTML=h;window.scrollTo(0,0)}
+function goHome(){$('page').classList.add('hidden');$('home').classList.remove('hidden');$('statGuards').textContent=guards.length;$('statPosts').textContent=posts.length;window.scrollTo(0,0)}
+function optsTeams(v){return teams.map(t=>`<option value="${t.id}" ${String(v)===String(t.id)?'selected':''}>${esc(t.name)}</option>`).join('')}
+function optsGuards(v,teamId){return guards.filter(g=>!teamId||g.teamId===+teamId).map(g=>`<option value="${g.id}" ${String(v)===String(g.id)?'selected':''}>${esc(g.firstName)} ${esc(g.lastName)} - ${esc(g.employeeNumber)}</option>`).join('')}
+function showTeams(){page('إدارة الأفواج',`<div class="info">عدد الأفواج: ${teams.length} — عدد الأعوان: ${guards.length}</div><label>اسم الفوج</label><input id="teamName" placeholder="مثال: الفوج E"><button class="btn add" onclick="addTeam()">+ إضافة فوج</button>${teams.map(t=>`<div class="item"><strong>${esc(t.name)}</strong><p class="hint">عدد الأعوان: ${guards.filter(g=>g.teamId===t.id).length}</p><div class="actions"><button class="btn edit" onclick="renameTeam(${t.id})">تعديل</button><button class="btn danger" onclick="deleteTeam(${t.id})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد أفواج</div>'}`)}
+function addTeam(){let n=$('teamName').value.trim();if(!n)return alert('أدخل اسم الفوج');if(teams.some(t=>t.name.toLowerCase()===n.toLowerCase()))return alert('الفوج موجود');teams.push({id:ids.team++,name:n});saveAll();showTeams()}
+function renameTeam(id){let t=teams.find(x=>x.id===id),n=prompt('الاسم الجديد',t?.name);if(n===null)return;n=n.trim();if(!n)return alert('الاسم مطلوب');if(teams.some(x=>x.id!==id&&x.name.toLowerCase()===n.toLowerCase()))return alert('الاسم مستخدم');t.name=n;saveAll();showTeams()}
+function deleteTeam(id){if(guards.some(g=>g.teamId===id))return alert('لا يمكن حذف فوج لديه أعوان');if(!confirm('حذف الفوج؟'))return;teams=teams.filter(t=>t.id!==id);saveAll();showTeams()}
+function showGuards(){page('إدارة الأعوان',`<div class="info">إجمالي الأعوان: ${guards.length}</div><button class="btn add" onclick="guardForm()">+ إضافة عون</button><label>تصفية حسب الفوج</label><select id="guardFilter" onchange="renderGuards()"><option value="all">كل الأفواج</option>${optsTeams('')}</select><div id="guardList"></div>`);renderGuards()}
+function guardForm(id){let g=guards.find(x=>x.id===id);page(g?'تعديل عون':'إضافة عون',`<label>الاسم</label><input id="gf" value="${esc(g?.firstName||'')}"><label>اللقب</label><input id="gl" value="${esc(g?.lastName||'')}"><label>رقم الموظف</label><input id="gn" value="${esc(g?.employeeNumber||'')}"><label>الصفة المهنية</label><input id="gp" value="${esc(g?.professionalStatus||'عون وقاية')}"><label>الفوج</label><select id="gt">${optsTeams(g?.teamId??teams[0]?.id)}</select><button class="btn add" onclick="saveGuard(${id??'null'})">حفظ</button>`)}
+function saveGuard(id){let firstName=$('gf').value.trim(),lastName=$('gl').value.trim(),employeeNumber=$('gn').value.trim(),professionalStatus=$('gp').value.trim(),teamId=+$('gt').value;if(!firstName||!lastName||!employeeNumber||!teamId)return alert('يرجى ملء المعلومات');if(guards.some(g=>g.id!==id&&g.employeeNumber.toLowerCase()===employeeNumber.toLowerCase()))return alert('رقم الموظف مسجل');let d={firstName,lastName,employeeNumber,professionalStatus,teamId};if(id===null)guards.push({id:ids.guard++,...d});else Object.assign(guards.find(g=>g.id===id),d);saveAll();showGuards()}
+function renderGuards(){let f=$('guardFilter')?.value||'all',arr=f==='all'?guards:guards.filter(g=>g.teamId===+f);$('guardList').innerHTML=arr.map(g=>`<div class="item"><strong>${esc(g.firstName)} ${esc(g.lastName)}</strong><p class="hint">رقم الموظف: ${esc(g.employeeNumber)}<br>الصفة: ${esc(g.professionalStatus)}<br>الفوج: ${esc(teams.find(t=>t.id===g.teamId)?.name||'غير محدد')}</p><div class="actions"><button class="btn edit" onclick="guardForm(${g.id})">تعديل</button><button class="btn danger" onclick="deleteGuard(${g.id})">حذف</button></div></div>`).join('')||'<div class="empty">لا يوجد أعوان</div>'}
+function deleteGuard(id){if(!confirm('حذف العون؟'))return;guards=guards.filter(g=>g.id!==id);assignments=assignments.filter(a=>a.guardId!==id&&a.substituteId!==id);saveAll();showGuards()}
+function showPosts(){page('إدارة المناصب',`<div class="info">عدد المناصب: ${posts.length}</div><button class="btn add" onclick="postForm()">+ إضافة منصب</button>${posts.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><p class="hint">العدد المطلوب: ${p.required}</p><div class="actions"><button class="btn edit" onclick="postForm(${p.id})">تعديل</button><button class="btn danger" onclick="deletePost(${p.id})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد مناصب. أضف المناصب المطلوبة.</div>'}`)}
+function postForm(id){let p=posts.find(x=>x.id===id);page(p?'تعديل منصب':'إضافة منصب',`<label>اسم المنصب</label><input id="pn" value="${esc(p?.name||'')}" placeholder="البوابة الرئيسية"><label>عدد الأعوان المطلوبين</label><input id="pr" type="number" min="1" max="100" value="${p?.required||1}"><button class="btn add" onclick="savePost(${id??'null'})">حفظ المنصب</button>`)}
+function savePost(id){let name=$('pn').value.trim(),required=+$('pr').value;if(!name||!Number.isInteger(required)||required<1||required>100)return alert('تحقق من الاسم والعدد');if(posts.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase()))return alert('المنصب موجود');if(id===null)posts.push({id:ids.post++,name,required});else Object.assign(posts.find(p=>p.id===id),{name,required});saveAll();showPosts()}
+function deletePost(id){if(assignments.some(a=>a.postId===id))return alert('يوجد توزيع مرتبط بهذا المنصب. احذف التوزيعات أولاً');if(!confirm('حذف المنصب؟'))return;posts=posts.filter(p=>p.id!==id);saveAll();showPosts()}
+// دورة المناوبة: كل فوج نهاراً ثم في اليوم التالي ليلاً، ثم يومان راحة.
+function dateOnly(s){return new Date(s+'T12:00:00')}
+function dayDiff(a,b){return Math.round((dateOnly(a)-dateOnly(b))/86400000)}
+function scheduleFor(date){let d=dayDiff(date,settings.baseDate),n=teams.length;if(!n)return {day:null,night:null,rest:[]};let start=Math.max(0,teams.findIndex(t=>t.id===+settings.firstTeamId));if(start<0)start=0;let dayIndex=((d%n)+n)%n,day=teams[(start+dayIndex)%n];let night=teams[(start+dayIndex-1+n)%n];let rest=teams.filter(t=>t.id!==day.id&&t.id!==night.id);return {day,night,rest}}
+function showSchedule(){let today=new Date().toISOString().slice(0,10);page('جدول المناوبات',`<div class="info">النظام المعتمد: النهار 08:00–16:00، الليل 16:00–08:00 من اليوم التالي. كل فوج يعمل نهاراً ثم في اليوم التالي ليلاً، ثم يرتاح يومين.</div><label>تاريخ بداية الجدول</label><input id="baseDate" type="date" value="${esc(settings.baseDate)}"><label>الفوج الذي يبدأ نهاراً في تاريخ البداية</label><select id="firstTeam">${optsTeams(settings.firstTeamId)}</select><button class="btn primary wide" onclick="saveScheduleSettings()">حفظ إعدادات الدورة</button><label>عرض يوم</label><input id="scheduleDate" type="date" value="${today}"><button class="btn add" onclick="renderSchedule()">عرض المناوبة</button><div id="scheduleResult"></div>`);renderSchedule()}
+function saveScheduleSettings(){settings.baseDate=$('baseDate').value;settings.firstTeamId=+$('firstTeam').value;saveAll();renderSchedule();alert('تم حفظ إعدادات الدورة')}
+function renderSchedule(){let date=$('scheduleDate').value;if(!date)return;let s=scheduleFor(date);$('scheduleResult').innerHTML=`<div class="item"><strong>${esc(date)}</strong><p><span class="badge day">نهاري</span> ${esc(s.day?.name||'غير محدد')} — 08:00 إلى 16:00</p><p><span class="badge night">ليلي</span> ${esc(s.night?.name||'غير محدد')} — 16:00 إلى 08:00 في اليوم التالي</p><p><span class="badge rest">راحة</span> ${s.rest.map(t=>esc(t.name)).join('، ')||'—'}</p></div>`}
+function showAssignments(){let today=new Date().toISOString().slice(0,10);page('توزيع الأعوان على المناصب',`<div class="info">يتم حفظ التوزيع حسب التاريخ والفوج والفترة. رئيس الفوج مسؤول عن توزيع أعوان فوجه، ورئيس الأمن يستطيع مراجعة جميع التوزيعات.</div><label>التاريخ</label><input id="adate" type="date" value="${today}" onchange="renderAssignments()"><label>الفترة</label><select id="ashift" onchange="renderAssignments()"><option value="day">نهاري</option><option value="night">ليلي</option></select><label>الفوج</label><select id="ateam" onchange="renderAssignments()">${optsTeams(teams[0]?.id)}</select><div id="assignmentForm"></div>`);renderAssignments()}
+function renderAssignments(){let date=$('adate')?.value,shift=$('ashift')?.value,teamId=+$('ateam')?.value,box=$('assignmentForm');if(!box)return;let available=guards.filter(g=>g.teamId===teamId);let list=assignments.filter(a=>a.date===date&&a.shift===shift&&a.teamId===teamId);box.innerHTML=posts.map(p=>{let rows=list.filter(a=>a.postId===p.id);return `<div class="item"><strong>${esc(p.name)}</strong><p class="hint">المطلوب: ${p.required} — الموزع: ${rows.length}</p>${Array.from({length:p.required},(_,i)=>{let a=rows[i];return `<label>العون ${i+1}</label><select onchange="setAssignment('${date}','${shift}',${teamId},${p.id},${i},this.value)"><option value="">-- اختر عوناً --</option>${available.map(g=>`<option value="${g.id}" ${a&&a.guardId===g.id?'selected':''}>${esc(g.firstName)} ${esc(g.lastName)}</option>`).join('')}</select>`}).join('')}</div>`}).join('')||'<div class="empty">أضف المناصب أولاً</div>'}
+function setAssignment(date,shift,teamId,postId,index,val){let rows=assignments.filter(a=>a.date===date&&a.shift===shift&&a.teamId===teamId&&a.postId===postId);let old=rows[index];if(old)assignments=assignments.filter(a=>a!==old);if(val){let guardId=+val;if(assignments.some(a=>a.date===date&&a.shift===shift&&a.guardId===guardId))return alert('هذا العون موزع مسبقاً في هذه الفترة');assignments.push({date,shift,teamId,postId,guardId})}saveAll();renderAssignments()}
+// المسؤولون
+function showLeaders(){page('المسؤولون',`<div class="info">حدد رئيس الأمن ورئيس كل فوج. هذه بيانات تنظيمية محلية داخل هذا الجهاز وليست نظام حسابات آمن متعدد الأجهزة.</div><label>رئيس الأمن</label><select id="securityLeader"><option value="">-- غير محدد --</option>${optsGuards(leaders.security||'')}</select>${teams.map(t=>`<label>رئيس ${esc(t.name)}</label><select id="leader_${t.id}"><option value="">-- غير محدد --</option>${optsGuards(leaders.team[t.id]||'',t.id)}</select>`).join('')}<button class="btn add" onclick="saveLeaders()">حفظ المسؤولين</button>`)}
+function saveLeaders(){leaders.security=$('securityLeader').value;leaders.team={};teams.forEach(t=>leaders.team[t.id]=$('leader_'+t.id).value);saveAll();alert('تم حفظ المسؤولين')}
+function showAbsences(){page('العطل والغيابات',`<label>العون</label><select id="abGuard">${optsGuards('')}</select><label>نوع الحالة</label><select id="abType"><option>عطلة سنوية</option><option>عطلة مرضية</option><option>غياب</option><option>رخصة</option></select><div class="row"><div><label>من تاريخ</label><input id="abFrom" type="date"></div><div><label>إلى تاريخ</label><input id="abTo" type="date"></div></div><label>ملاحظات</label><textarea id="abNote"></textarea><button class="btn add" onclick="addAbsence()">تسجيل الحالة</button><h3 class="section-title">الحالات المسجلة</h3><div id="absenceList">${absenceList()}</div>`)}
+function absenceList(){return absences.map(a=>`<div class="item"><strong>${esc(guardName(a.guardId))}</strong><p class="hint">${esc(a.type)}: ${esc(a.from)} إلى ${esc(a.to)}<br>${esc(a.note||'')}</p><button class="btn danger" onclick="deleteAbsence(${a.id})">حذف</button></div>`).join('')||'<div class="empty">لا توجد حالات مسجلة</div>'}
+function guardName(id){let g=guards.find(x=>x.id===+id);return g?g.firstName+' '+g.lastName:'عون محذوف'}
+function addAbsence(){let guardId=+$('abGuard').value,type=$('abType').value,from=$('abFrom').value,to=$('abTo').value,note=$('abNote').value.trim();if(!guardId||!from||!to||to<from)return alert('أكمل العون والتواريخ بصورة صحيحة');absences.push({id:Date.now()+Math.random(),guardId,type,from,to,note});saveAll();showAbsences()}
+function deleteAbsence(id){if(!confirm('حذف الحالة؟'))return;absences=absences.filter(a=>a.id!==id);saveAll();showAbsences()}
+// الطباعة
+function showPrint(){let today=new Date().toISOString().slice(0,10);page('الطباعة والتقارير',`<label>التاريخ</label><input id="printDate" type="date" value="${today}"><label>نوع التقرير</label><select id="printType"><option value="schedule">جدول المناوبة اليومي</option><option value="assign">توزيع الأعوان حسب المناصب</option><option value="guards">قائمة الأعوان</option><option value="posts">قائمة المناصب</option></select><button class="btn add" onclick="printReport()">عرض وطباعة التقرير</button><div id="printArea"></div>`)}
+function printReport(){let d=$('printDate').value,type=$('printType').value,html='';if(type==='schedule'){let s=scheduleFor(d);html=`<h2>مناوبة يوم ${esc(d)}</h2><p>النهار: ${esc(s.day?.name||'—')} (08:00–16:00)</p><p>الليل: ${esc(s.night?.name||'—')} (16:00–08:00)</p><p>راحة: ${s.rest.map(t=>esc(t.name)).join('، ')}</p>`}else if(type==='guards'){html='<h2>قائمة الأعوان</h2><table><tr><th>الاسم واللقب</th><th>رقم الموظف</th><th>الصفة</th><th>الفوج</th></tr>'+guards.map(g=>`<tr><td>${esc(g.firstName)} ${esc(g.lastName)}</td><td>${esc(g.employeeNumber)}</td><td>${esc(g.professionalStatus)}</td><td>${esc(teams.find(t=>t.id===g.teamId)?.name||'')}</td></tr>`).join('')+'</table>'}else if(type==='posts'){html='<h2>قائمة المناصب</h2><table><tr><th>المنصب</th><th>العدد المطلوب</th></tr>'+posts.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.required}</td></tr>`).join('')+'</table>'}else{html=`<h2>توزيع الأعوان - ${esc(d)}</h2>`+['day','night'].map(sh=>{let arr=assignments.filter(a=>a.date===d&&a.shift===sh);return `<h3>${sh==='day'?'نهاري':'ليلي'}</h3><table><tr><th>الفوج</th><th>المنصب</th><th>العون</th></tr>${arr.map(a=>`<tr><td>${esc(teams.find(t=>t.id===a.teamId)?.name||'')}</td><td>${esc(posts.find(p=>p.id===a.postId)?.name||'')}</td><td>${esc(guardName(a.guardId))}</td></tr>`).join('')}</table>`}).join('')}$('printArea').innerHTML=`<div class="item">${html}<button class="btn primary no-print" onclick="window.print()">طباعة</button></div>`}
+function showBackup(){page('النسخ الاحتياطي واسترجاع البيانات',`<div class="info">احفظ نسخة احتياطية دورياً. البيانات الحالية محفوظة على هذا الجهاز فقط، وقد تفقد عند حذف بيانات التطبيق أو إعادة تثبيته.</div><button class="btn add" onclick="exportBackup()">تنزيل نسخة احتياطية JSON</button><label>استرجاع نسخة سابقة</label><input id="backupFile" type="file" accept=".json,application/json"><button class="btn primary wide" onclick="importBackup()">استرجاع البيانات من ملف</button>`)}
+function exportBackup(){saveAll();let data={version:1,createdAt:new Date().toISOString(),teams,guards,posts,leaders,absences,assignments,settings};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MilaPrevention-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importBackup(){let f=$('backupFile').files[0];if(!f)return alert('اختر ملف النسخة الاحتياطية');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.teams)||!Array.isArray(d.guards)||!Array.isArray(d.posts))throw Error();if(!confirm('سيتم استبدال البيانات الحالية بمحتوى النسخة. هل تتابع؟'))return;teams=d.teams;guards=d.guards;posts=d.posts;leaders=d.leaders||{security:'',team:{}};absences=d.absences||[];assignments=d.assignments||[];settings=d.settings||settings;saveAll();alert('تم استرجاع النسخة بنجاح');goHome()}catch(e){alert('الملف غير صالح أو ليس نسخة من هذا التطبيق')}};r.readAsText(f)}
+function showSettings(){page('الإعدادات',`<div class="info">نسخة التطبيق تعمل محلياً على الهاتف. لا توجد حالياً مزامنة بين أجهزة متعددة أو حماية دخول فعلية.</div><p>اسم المؤسسة: معهد التكوين شبه طبي ميلة</p><p>عدد الأفواج: ${teams.length}</p><p>عدد الأعوان: ${guards.length}</p><p>عدد المناصب: ${posts.length}</p><button class="btn primary wide" onclick="saveAll();alert('تم حفظ البيانات محلياً')">حفظ جميع البيانات</button><button class="btn danger wide" onclick="if(confirm('هل تريد حذف كل بيانات التطبيق نهائياً؟')){localStorage.clear();location.reload()}">مسح جميع البيانات</button>`)}
+// ضمان توافق النسخة الجديدة مع بيانات النسخة السابقة
+saveAll();goHome();
 </script>
-</body>
-</html>
+</body></html>
