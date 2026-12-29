@@ -44,15 +44,7 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
         webView.addJavascriptInterface(new BackupBridge(), "AndroidBackup");
 
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                view.evaluateJavascript(
-                    "window.print=function(){AndroidPrint.print();};",
-                    null
-                );
-            }
-        });
+        webView.setWebViewClient(new WebViewClient());
 
         setContentView(webView);
         webView.loadUrl("file:///android_asset/index.html");
@@ -109,16 +101,17 @@ public class MainActivity extends Activity {
     protected void onActivityResult(
         int requestCode,
         int resultCode,
-        Intent data
+        Intent resultData
     ) {
-        super.onActivityResult(requestCode, resultCode, data);
+        super.onActivityResult(requestCode, resultCode, resultData);
 
-        if (resultCode != RESULT_OK || data == null) return;
+        if (resultCode != RESULT_OK || resultData == null) return;
 
-        Uri uri = data.getData();
+        Uri uri = resultData.getData();
         if (uri == null) return;
 
         try {
+
             if (requestCode == REQUEST_SAVE) {
 
                 try (OutputStream output =
@@ -127,7 +120,9 @@ public class MainActivity extends Activity {
                     if (output == null)
                         throw new Exception("تعذر فتح ملف الحفظ");
 
-                    output.write(backupToSave.getBytes(StandardCharsets.UTF_8));
+                    output.write(
+                        backupToSave.getBytes(StandardCharsets.UTF_8)
+                    );
                     output.flush();
                 }
 
@@ -162,28 +157,36 @@ public class MainActivity extends Activity {
                     json = json.substring(1);
                 }
 
+                JSONObject object = new JSONObject(json);
+
+                if (!object.has("teams") ||
+                    !object.has("guards") ||
+                    !object.has("posts")) {
+                    throw new Exception("الملف ليس نسخة احتياطية صالحة");
+                }
+
                 final String backupJson = json;
 
-                new JSONObject(backupJson);
-
                 webView.post(() -> {
+
                     String js =
                         "(function(){" +
+                        "try{" +
                         "if(typeof window.importBackupFromAndroid!=='function')" +
                         "return 'FUNCTION_MISSING';" +
-                        "try{" +
-                        "var result=window.importBackupFromAndroid(" +
+                        "var r=window.importBackupFromAndroid(" +
                         JSONObject.quote(backupJson) +
                         ");" +
-                        "return result===true ? 'SUCCESS' : 'FAILED';" +
+                        "return r===true?'SUCCESS':'FAILED';" +
                         "}catch(e){" +
-                        "return 'ERROR:'+e.message;" +
+                        "return 'ERROR:'+String(e);" +
                         "}" +
                         "})()";
 
                     webView.evaluateJavascript(js, result -> {
 
-                        if (result != null && result.contains("SUCCESS")) {
+                        if (result != null &&
+                            result.contains("SUCCESS")) {
 
                             Toast.makeText(this,
                                 "تمت عملية الاسترجاع بنجاح",
@@ -191,14 +194,13 @@ public class MainActivity extends Activity {
 
                         } else {
 
-                            String message = "لم تتم عملية الاسترجاع";
+                            String message =
+                                "لم تتم عملية الاسترجاع";
 
                             if (result != null &&
                                 result.contains("FUNCTION_MISSING")) {
-                                message = "دالة الاسترجاع غير موجودة في الصفحة";
-                            } else if (result != null &&
-                                result.contains("ERROR")) {
-                                message = "حدث خطأ أثناء قراءة النسخة";
+                                message =
+                                    "دالة الاسترجاع غير موجودة";
                             }
 
                             Toast.makeText(this,
@@ -210,6 +212,7 @@ public class MainActivity extends Activity {
             }
 
         } catch (Exception e) {
+
             Toast.makeText(this,
                 "خطأ في النسخة الاحتياطية: " + e.getMessage(),
                 Toast.LENGTH_LONG).show();
