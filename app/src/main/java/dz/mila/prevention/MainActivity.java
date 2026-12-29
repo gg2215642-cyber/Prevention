@@ -120,10 +120,12 @@ public class MainActivity extends Activity {
 
         try {
             if (requestCode == REQUEST_SAVE) {
+
                 try (OutputStream output =
                     getContentResolver().openOutputStream(uri)) {
 
-                    if (output == null) throw new Exception("تعذر فتح ملف الحفظ");
+                    if (output == null)
+                        throw new Exception("تعذر فتح ملف الحفظ");
 
                     output.write(backupToSave.getBytes(StandardCharsets.UTF_8));
                     output.flush();
@@ -143,7 +145,8 @@ public class MainActivity extends Activity {
                      ByteArrayOutputStream buffer =
                     new ByteArrayOutputStream()) {
 
-                    if (input == null) throw new Exception("تعذر قراءة الملف");
+                    if (input == null)
+                        throw new Exception("تعذر قراءة الملف");
 
                     byte[] bytes = new byte[8192];
                     int length;
@@ -167,20 +170,39 @@ public class MainActivity extends Activity {
                     String js =
                         "(function(){" +
                         "if(typeof window.importBackupFromAndroid!=='function')" +
-                        "return false;" +
-                        "return window.importBackupFromAndroid(" +
+                        "return 'FUNCTION_MISSING';" +
+                        "try{" +
+                        "var result=window.importBackupFromAndroid(" +
                         JSONObject.quote(backupJson) +
                         ");" +
+                        "return result===true ? 'SUCCESS' : 'FAILED';" +
+                        "}catch(e){" +
+                        "return 'ERROR:'+e.message;" +
+                        "}" +
                         "})()";
 
                     webView.evaluateJavascript(js, result -> {
-                        if ("true".equals(result)) {
+
+                        if (result != null && result.contains("SUCCESS")) {
+
                             Toast.makeText(this,
-                                "تمت عملية الاسترجاع",
+                                "تمت عملية الاسترجاع بنجاح",
                                 Toast.LENGTH_LONG).show();
+
                         } else {
+
+                            String message = "لم تتم عملية الاسترجاع";
+
+                            if (result != null &&
+                                result.contains("FUNCTION_MISSING")) {
+                                message = "دالة الاسترجاع غير موجودة في الصفحة";
+                            } else if (result != null &&
+                                result.contains("ERROR")) {
+                                message = "حدث خطأ أثناء قراءة النسخة";
+                            }
+
                             Toast.makeText(this,
-                                "لم تتم عملية الاسترجاع. تحقق من رسالة البرنامج.",
+                                message,
                                 Toast.LENGTH_LONG).show();
                         }
                     });
