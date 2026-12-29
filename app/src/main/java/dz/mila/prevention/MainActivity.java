@@ -39,49 +39,36 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
 
-        webView.addJavascriptInterface(
-            new PrintBridge(), "AndroidPrint"
-        );
-
-        webView.addJavascriptInterface(
-            new BackupBridge(), "AndroidBackup"
-        );
+        webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
+        webView.addJavascriptInterface(new BackupBridge(), "AndroidBackup");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(
-                    "window.print = function(){ AndroidPrint.print(); };",
+                    "window.print=function(){AndroidPrint.print();};",
                     null
                 );
             }
         });
 
-        webView.loadUrl("file:///android_asset/index.html");
         setContentView(webView);
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     private class PrintBridge {
-
         @JavascriptInterface
         public void print() {
             runOnUiThread(() -> {
-                PrintManager printManager =
-                    (PrintManager) getSystemService(
-                        Context.PRINT_SERVICE
-                    );
+                PrintManager manager =
+                    (PrintManager) getSystemService(Context.PRINT_SERVICE);
 
                 PrintDocumentAdapter adapter =
-                    webView.createPrintDocumentAdapter(
-                        "مناوبة أعوان الوقاية"
-                    );
+                    webView.createPrintDocumentAdapter("مناوبة أعوان الوقاية");
 
-                printManager.print(
-                    "طباعة جدول المناوبة",
-                    adapter,
-                    null
-                );
+                manager.print("طباعة جدول المناوبة", adapter, null);
             });
         }
     }
@@ -93,10 +80,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 backupToSave = json;
 
-                Intent intent = new Intent(
-                    Intent.ACTION_CREATE_DOCUMENT
-                );
-
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("application/json");
                 intent.putExtra(
@@ -111,12 +95,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void chooseBackup() {
             runOnUiThread(() -> {
-                Intent intent = new Intent(
-                    Intent.ACTION_OPEN_DOCUMENT
-                );
-
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
                 startActivityForResult(intent, REQUEST_OPEN);
             });
@@ -131,65 +113,84 @@ public class MainActivity extends Activity {
     ) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode != RESULT_OK || data == null) {
-            return;
-        }
+        if (resultCode != RESULT_OK || data == null) return;
 
         Uri uri = data.getData();
         if (uri == null) return;
 
         try {
             if (requestCode == REQUEST_SAVE) {
-                OutputStream output =
-                    getContentResolver().openOutputStream(uri);
+                try (OutputStream output =
+                    getContentResolver().openOutputStream(uri)) {
 
-                if (output != null) {
-                    output.write(
-                        backupToSave.getBytes(StandardCharsets.UTF_8)
-                    );
-                    output.close();
+                    if (output == null) throw new Exception("تعذر فتح ملف الحفظ");
 
-                    Toast.makeText(
-                        this,
-                        "تم حفظ النسخة الاحتياطية",
-                        Toast.LENGTH_LONG
-                    ).show();
+                    output.write(backupToSave.getBytes(StandardCharsets.UTF_8));
+                    output.flush();
                 }
+
+                Toast.makeText(this,
+                    "تم حفظ النسخة الاحتياطية بنجاح",
+                    Toast.LENGTH_LONG).show();
             }
 
-            if (requestCode == REQUEST_OPEN) {
-                InputStream input =
+            else if (requestCode == REQUEST_OPEN) {
+
+                String json;
+
+                try (InputStream input =
                     getContentResolver().openInputStream(uri);
+                     ByteArrayOutputStream buffer =
+                    new ByteArrayOutputStream()) {
 
-                ByteArrayOutputStream buffer =
-                    new ByteArrayOutputStream();
+                    if (input == null) throw new Exception("تعذر قراءة الملف");
 
-                byte[] bytes = new byte[4096];
-                int length;
+                    byte[] bytes = new byte[8192];
+                    int length;
 
-                while ((length = input.read(bytes)) != -1) {
-                    buffer.write(bytes, 0, length);
+                    while ((length = input.read(bytes)) != -1) {
+                        buffer.write(bytes, 0, length);
+                    }
+
+                    json = buffer.toString("UTF-8");
                 }
 
-                input.close();
+                if (json.startsWith("\uFEFF")) {
+                    json = json.substring(1);
+                }
 
-                String json = buffer.toString("UTF-8");
+                final String backupJson = json;
 
-                webView.evaluateJavascript(
-                    "if(window.importBackupFromAndroid){" +
-                    "window.importBackupFromAndroid(" +
-                    JSONObject.quote(json) +
-                    ");}",
-                    null
-                );
+                new JSONObject(backupJson);
+
+                webView.post(() -> {
+                    String js =
+                        "(function(){" +
+                        "if(typeof window.importBackupFromAndroid!=='function')" +
+                        "return false;" +
+                        "return window.importBackupFromAndroid(" +
+                        JSONObject.quote(backupJson) +
+                        ");" +
+                        "})()";
+
+                    webView.evaluateJavascript(js, result -> {
+                        if ("true".equals(result)) {
+                            Toast.makeText(this,
+                                "تمت عملية الاسترجاع",
+                                Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(this,
+                                "لم تتم عملية الاسترجاع. تحقق من رسالة البرنامج.",
+                                Toast.LENGTH_LONG).show();
+                        }
+                    });
+                });
             }
 
         } catch (Exception e) {
-            Toast.makeText(
-                this,
-                "حدث خطأ: " + e.getMessage(),
-                Toast.LENGTH_LONG
-            ).show();
+            Toast.makeText(this,
+                "خطأ في النسخة الاحتياطية: " + e.getMessage(),
+                Toast.LENGTH_LONG).show();
         }
     }
 
@@ -197,7 +198,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         webView.evaluateJavascript(
             "if(typeof goHome==='function'){goHome();}" +
-            "else if(typeof showPage==='function'){showPage('home');}" +
+            "else if(typeof show==='function'){show('home');}" +
             "else {history.back();}",
             null
         );
